@@ -1,0 +1,4 @@
+# STM32CubeIDE 和 EIDE 本地构建输出
+/firmware/cubemx/Torsor_Board/Debug/
+/firmware/cubemx/Torsor_Board/Release/
+/firmware/cubemx/Torsor_Board/build/
