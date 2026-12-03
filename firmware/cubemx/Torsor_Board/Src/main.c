@@ -36,7 +36,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define APP_HEARTBEAT_MS 500U
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -47,7 +47,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+static uint32_t s_heartbeat_last_ms;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -96,7 +96,11 @@ int main(void)
   MX_ADC3_Init();
   MX_TIM1_Init();
   MX_USART1_UART_Init();
+  MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
+  /* CubeMX 外设已就绪：PA4 拉低作起点，再进应用初始化 */
+  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
+  s_heartbeat_last_ms = HAL_GetTick();
   App_OpenloopDrag_Init();
   /* USER CODE END 2 */
 
@@ -108,6 +112,15 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     App_OpenloopDrag_Poll();
+    /* 主循环非阻塞心跳：校零 WAIT / 无串口输入时也持续翻转 PA4 */
+    {
+      uint32_t now = HAL_GetTick();
+      if ((now - s_heartbeat_last_ms) >= APP_HEARTBEAT_MS)
+      {
+        s_heartbeat_last_ms = now;
+        HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+      }
+    }
   }
   /* USER CODE END 3 */
 }

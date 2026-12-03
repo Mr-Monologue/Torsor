@@ -85,10 +85,15 @@ void Board_Pwm_EnableOutput(void)
   s_moe_on = 1U;
 }
 
-void Board_Pwm_DisableOutput(void)
+void Board_Pwm_ClearMoe(void)
 {
   __HAL_TIM_MOE_DISABLE_UNCONDITIONALLY(&htim1);
   s_moe_on = 0U;
+}
+
+void Board_Pwm_DisableOutput(void)
+{
+  Board_Pwm_ClearMoe();
   Board_Pwm_ApplySafetyCompare();
 }
 
@@ -110,6 +115,27 @@ void Board_Pwm_SetDutyUVW(float duty_u, float duty_v, float duty_w)
 uint32_t Board_Pwm_GetArr(void)
 {
   return __HAL_TIM_GET_AUTORELOAD(&htim1);
+}
+
+void Board_Pwm_GetCcrUVW(uint32_t *ccr_u, uint32_t *ccr_v, uint32_t *ccr_w)
+{
+  if (ccr_u != 0)
+  {
+    *ccr_u = __HAL_TIM_GET_COMPARE(&htim1, TIM_CHANNEL_3);
+  }
+  if (ccr_v != 0)
+  {
+    *ccr_v = __HAL_TIM_GET_COMPARE(&htim1, TIM_CHANNEL_2);
+  }
+  if (ccr_w != 0)
+  {
+    *ccr_w = __HAL_TIM_GET_COMPARE(&htim1, TIM_CHANNEL_1);
+  }
+}
+
+uint8_t Board_Pwm_GetMoeHw(void)
+{
+  return ((htim1.Instance->BDTR & TIM_BDTR_MOE) != 0U) ? 1U : 0U;
 }
 
 void Board_Pwm_OnTim1UpdateIrq(void)

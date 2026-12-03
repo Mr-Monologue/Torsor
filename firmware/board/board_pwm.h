@@ -24,7 +24,10 @@ void Board_Pwm_Init(Board_PwmIsrFn isr_cb);
 /** 置位 MOE，允许功率输出 */
 void Board_Pwm_EnableOutput(void);
 
-/** 清零 MOE，立即关闭总输出；占空比拉到安全值 */
+/** 仅清除硬件/软件 MOE（不改 CCR）；过流路径优先调用 */
+void Board_Pwm_ClearMoe(void);
+
+/** 清零 MOE，并将占空比拉到安全中点 */
 void Board_Pwm_DisableOutput(void);
 
 uint8_t Board_Pwm_IsOutputEnabled(void);
@@ -36,6 +39,12 @@ uint8_t Board_Pwm_IsOutputEnabled(void);
 void Board_Pwm_SetDutyUVW(float duty_u, float duty_v, float duty_w);
 
 uint32_t Board_Pwm_GetArr(void);
+
+/** 读回 CCR：按相 U/V/W（映射 CH3/CH2/CH1） */
+void Board_Pwm_GetCcrUVW(uint32_t *ccr_u, uint32_t *ccr_v, uint32_t *ccr_w);
+
+/** 硬件 BDTR.MOE 实际位（1=置位） */
+uint8_t Board_Pwm_GetMoeHw(void);
 
 /** 供 stm32g4xx_it.c 调用 */
 void Board_Pwm_OnTim1UpdateIrq(void);
