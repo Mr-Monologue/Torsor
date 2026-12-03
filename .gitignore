@@ -9,7 +9,7 @@
 /firmware/cubemx/Torsor_Board/Release/*.hex
 /firmware/cubemx/Torsor_Board/Release/*.bin
 /firmware/cubemx/Torsor_Board/Release/*.map
-/firmware/cubemx/Torsor_Board/Release/*.list
+/firmware/cubemx/Torsor_Board/Release/Torsor_Board.list
 /firmware/cubemx/Torsor_Board/Release/default.size.stdout
 
 # ?????????????????
