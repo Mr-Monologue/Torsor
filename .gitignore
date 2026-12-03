@@ -1,4 +1,4 @@
-# STM32CubeIDE / EIDE ????????? Release ??? makefile?
+# STM32CubeIDE / EIDE 本地构建产物（保留 Release 脚手架 makefile）
 /firmware/cubemx/Torsor_Board/Debug/
 /firmware/cubemx/Torsor_Board/build/
 /firmware/cubemx/Torsor_Board/Release/**/*.o
@@ -12,12 +12,12 @@
 /firmware/cubemx/Torsor_Board/Release/Torsor_Board.list
 /firmware/cubemx/Torsor_Board/Release/default.size.stdout
 
-# ?????????????????
+# 主机侧协议测试本地产物（保留源码）
 /firmware/tools/**/*.exe
 /firmware/tools/**/*.o
 /firmware/tools/**/*.obj
 
-# ??????????????????????????
+# 本地草稿与主机验收运行产物（可复验用例源码另行纳入）
 /skill-drafts/
 /firmware/logs/host/PR60-vwtest-acceptance/
 /firmware/logs/serial/
