@@ -1,7 +1,16 @@
-# STM32CubeIDE ? EIDE ??????
+# STM32CubeIDE / EIDE ????????? Release ??? makefile?
 /firmware/cubemx/Torsor_Board/Debug/
-/firmware/cubemx/Torsor_Board/Release/
 /firmware/cubemx/Torsor_Board/build/
+/firmware/cubemx/Torsor_Board/Release/**/*.o
+/firmware/cubemx/Torsor_Board/Release/**/*.d
+/firmware/cubemx/Torsor_Board/Release/**/*.su
+/firmware/cubemx/Torsor_Board/Release/**/*.cyclo
+/firmware/cubemx/Torsor_Board/Release/*.elf
+/firmware/cubemx/Torsor_Board/Release/*.hex
+/firmware/cubemx/Torsor_Board/Release/*.bin
+/firmware/cubemx/Torsor_Board/Release/*.map
+/firmware/cubemx/Torsor_Board/Release/*.list
+/firmware/cubemx/Torsor_Board/Release/default.size.stdout
 
 # ?????????????????
 /firmware/tools/**/*.exe
