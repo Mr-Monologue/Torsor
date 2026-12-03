@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="540" viewBox="0 0 820 540" role="img" aria-labelledby="title desc">
+<title id="title">TIM1、ADC、CPU、CCR 四行控制周期</title><desc id="desc">TIM1 更新同时触发注入转换和更新中断。JEOC 相对 ISR 检查的时刻待测。正常分支在下一次更新前写完 CCR 时，新比较值在下一次更新装载。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#667c89"/></marker></defs>
+<rect width="820" height="540" fill="#fafcfb"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="42" font-size="27" fill="#182d40" font-weight="700" text-anchor="start">RUN 的一拍：更新事件分出两条路径</text>
+<path d="M140 80H754" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 74V86M754 74V86" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="320" y="64" width="240" height="30" rx="0" fill="#fafcfb" stroke="none"/>
+<text x="440" y="85" font-size="21" fill="#182d40" font-weight="600" text-anchor="middle">50 µs · 配置周期</text>
+<rect x="18" y="105" width="784" height="66" rx="6" fill="#f1f5f6" stroke="none"/>
+<rect x="18" y="183" width="784" height="81" rx="6" fill="#f1f5f6" stroke="none"/>
+<rect x="18" y="277" width="784" height="106" rx="6" fill="#f1f5f6" stroke="none"/>
+<rect x="18" y="396" width="784" height="84" rx="6" fill="#f1f5f6" stroke="none"/>
+<path d="M140 104V480" fill="none" stroke="#c3cfd6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M754 104V480" fill="none" stroke="#c3cfd6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="33" y="145" font-size="22" fill="#182d40" font-weight="700" text-anchor="start">TIM1</text>
+<text x="33" y="229" font-size="22" fill="#182d40" font-weight="700" text-anchor="start">ADC</text>
+<text x="33" y="332" font-size="22" fill="#182d40" font-weight="700" text-anchor="start">CPU</text>
+<text x="33" y="443" font-size="22" fill="#182d40" font-weight="700" text-anchor="start">CCR</text>
+<circle cx="140" cy="139" r="5" fill="#182d40"/>
+<text x="155" y="145" font-size="21" fill="#182d40" font-weight="600" text-anchor="start">更新 n</text>
+<circle cx="754" cy="139" r="5" fill="#182d40"/>
+<text x="742" y="145" font-size="21" fill="#182d40" font-weight="600" text-anchor="end">更新 n+1</text>
+<path d="M140 148V214" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="154" y="225" font-size="21" fill="#13736c" font-weight="600" text-anchor="start">TRGO2 ↑ 注入触发</text>
+<path d="M332 219H353" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="360" y="187" width="372" height="75" rx="6" fill="#fff7e9" stroke="none"/>
+<path d="M368 255H724" fill="none" stroke="#994718" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="546" y="214" font-size="21" fill="#994718" font-weight="600" text-anchor="middle">转换结束 → JDR1 / JEOC</text>
+<text x="546" y="246" font-size="21" fill="#994718" font-weight="400" text-anchor="middle">相对 CPU 检查的时刻待测</text>
+<path d="M135 139H121V316H155" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="164" y="323" font-size="21" fill="#245f9f" font-weight="600" text-anchor="start">进 IRQ</text>
+<path d="M233 317H261" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="274" y="323" font-size="21" fill="#245f9f" font-weight="600" text-anchor="start">查三路 JEOC</text>
+<path d="M396 317H417" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="428" y="323" font-size="21" fill="#245f9f" font-weight="600" text-anchor="start">判保护</text>
+<path d="M499 317H521" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="534" y="323" font-size="21" fill="#245f9f" font-weight="600" text-anchor="start">算矢量 → SVPWM</text>
+<text x="274" y="358" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">齐备读 JDR1；缺路沿用旧值</text>
+<path d="M670 333V387H507V415" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="154" y="438" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">沿用已装载的比较值</text>
+<rect x="435" y="418" width="146" height="35" rx="5" fill="#e8f1fb" stroke="none"/>
+<text x="508" y="441" font-size="21" fill="#245f9f" font-weight="650" text-anchor="middle">写 CCR 预装载</text>
+<path d="M588 438H737" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="754" cy="438" r="5" fill="#13736c"/>
+<text x="745" y="472" font-size="21" fill="#13736c" font-weight="650" text-anchor="end">装载生效</text>
+<text x="26" y="517" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">实线箭头表示触发或程序依赖。周期内各动作的横向位置仅示意。</text>
+</g></svg>

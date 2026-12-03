@@ -1,0 +1,6 @@
+no-deadline: en=0 MOE=0 active=0 stage=5 report=1
+PASS  OC_V publish
+PASS  OC_V readable
+PASS  OC_V reason
+APP: STATUS stg=STOPPED moe=0 cal=READY stop=OC_V ocSnap=1 fCmd=5.000Hz(elec) fNow=0.000Hz(elec) V=0.000V Iu=56mA Iv=-8mA Iw=24mA pkU=0mA pkV=0mA pkW=0mA raw=2055/2047/2051 id=2 upd=1
+no-deadline after OC_V: en=0 MOE=0 stop=4 (OC_V=4 CMD=1) snapshot=1->1 status_kept=1

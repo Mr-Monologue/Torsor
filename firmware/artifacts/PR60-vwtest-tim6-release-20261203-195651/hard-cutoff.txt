@@ -1,0 +1,4 @@
+no TIM1/Poll, segment=320 beats: started=1 MOE@20ms=0 active=0
+no TIM1/Poll, segment=400 beats: started=1 MOE@20ms=0 active=0
+pause at final vector: deliveries=1 MOE@20ms=0, after recovery en=1 MOE=0 positive_reason=10 (MAX=1 STALL_TO=10)
+pause before normal clear: deliveries=1 MOE@20ms=0, after recovery en=1 MOE=0 positive_reason=10 (MAX=1 STALL_TO=10)

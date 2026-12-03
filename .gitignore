@@ -1,14 +1,14 @@
-# STM32CubeIDE å’Œ EIDE æœ¬åœ°æ„å»ºè¾“å‡º
+# STM32CubeIDE ? EIDE ??????
 /firmware/cubemx/Torsor_Board/Debug/
 /firmware/cubemx/Torsor_Board/Release/
 /firmware/cubemx/Torsor_Board/build/
 
-# ä¸»æœºä¾§åè®®æµ‹è¯•æœ¬åœ°äº§ç‰©ï¼ˆä¿ç•™æºç ï¼‰
+# ?????????????????
 /firmware/tools/**/*.exe
 /firmware/tools/**/*.o
 /firmware/tools/**/*.obj
 
-# ±¾µØ²İ¸åÓëÖ÷»úÑéÊÕÔËĞĞ²úÎï£¨±£Áô¿É¸´ÑéÓÃÀıÔ´ÂëÂ·¾¶ÁíĞĞÄÉÈë£©
+# ??????????????????????????
 /skill-drafts/
 /firmware/logs/host/PR60-vwtest-acceptance/
 /firmware/logs/serial/
