@@ -1,0 +1,56 @@
+{
+  "task_id": "ENG-SYSTEM-RC4-DEPLOY",
+  "role": "Implementer",
+  "session": "cursor-rc4-deploy-20261207",
+  "lifecycle": true,
+  "capabilities": {
+    "contract": {"result": "PASS", "evidence": "Owner 指令部署 Engineering System v3.1.0-rc.4；身份摘要已书面确认"},
+    "domain": {"result": "PASS", "evidence": "部署不改业务功能；保留 MT6835 主机证据"},
+    "standards": {"result": "PASS", "evidence": "deployment.md + Git Governance"},
+    "tools": {"result": "PASS", "evidence": "cloud-bootstrap.pyz + preflight.py"}
+  },
+  "skills": [
+    {
+      "name": "engineering-workflow",
+      "version": "0.1.1",
+      "required_levels": ["INSTALLED", "DISCOVERED", "INVOKED"],
+      "evidence": {
+        "INSTALLED": {
+          "result": "PASS",
+          "reference": ".agents/skills/.skill-dist/engineering-workflow.json",
+          "session": "cursor-rc4-deploy-20261207",
+          "path": ".agents/skills/engineering-workflow",
+          "version": "0.1.1"
+        },
+        "DISCOVERED": {
+          "result": "PASS",
+          "reference": "Cursor session skill list / AGENTS.md Engineering System section",
+          "session": "cursor-rc4-deploy-20261207",
+          "path": ".agents/skills/engineering-workflow",
+          "version": "0.1.1"
+        },
+        "INVOKED": {
+          "result": "PASS",
+          "reference": ".agents/skills/engineering-workflow/scripts/preflight.py --event project",
+          "session": "cursor-rc4-deploy-20261207",
+          "path": ".agents/skills/engineering-workflow",
+          "version": "0.1.1"
+        }
+      }
+    },
+    {
+      "name": "git-governance",
+      "version": "3.0.0",
+      "required_levels": ["INSTALLED"],
+      "evidence": {
+        "INSTALLED": {
+          "result": "PASS",
+          "reference": ".agents/skills/.skill-dist/git-governance.json",
+          "session": "cursor-rc4-deploy-20261207",
+          "path": ".agents/skills/git-governance",
+          "version": "3.0.0"
+        }
+      }
+    }
+  ]
+}

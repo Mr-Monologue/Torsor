@@ -1,0 +1,27 @@
+{
+  "channel": "preview",
+  "dirs": [
+    "assets",
+    "assets/profiles",
+    "assets/templates",
+    "references",
+    "scripts"
+  ],
+  "files": {
+    "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+    "README.md": "22680ea9af440120eeb59bf188a1746764f081648645593e04c9d9ee35246a70",
+    "SKILL.md": "fdc558982cc39c9cd80f70f7af855111e52d9fa2df5c6a4b2f51346053b8e4de",
+    "assets/profiles/embedded-fullstack.json": "0456a2192f548e09909bb3b3da02bd14ca5bb3e20df80871cd6338cbd10945dd",
+    "assets/profiles/firmware.json": "ace08595f9bdeb8fefc83127687abd96c54631261fdedbc73cd05a1e3b66850e",
+    "assets/profiles/robotics.json": "771f8fd4ab27870bfdc1601826d2da1305c112e5ce697684d677bf550924cf42",
+    "assets/templates/README.md.tpl": "642f2d326a9d5f9448a8b6f02888064549ca03a6a05b44c1b3f6d99a300bb6b2",
+    "assets/templates/gitignore.tpl": "7f08e406581a9a20acd79c96b4c176c47a956efdcb31101c48682072582409be",
+    "references/PROFILE_GUIDE.md": "981c0526378c845220c01060c9a2e8a3dfa5864d7a86ef363374a3410d5e0b78",
+    "scripts/init_project.py": "3e1cdf3d47c4232cbe88496774521ddbd2301d4b42e2d7c54bc6c1d702efa326",
+    "scripts/project_common.py": "00c6ffd703144ee7ce624cffd90445bbeda9a0e1b5fb8fc92d77618895e5ab62",
+    "scripts/validate_project.py": "1c6df12e659c4fdf1a4f7ea49d3ff970580cdeaf8a94041b68c0ccc1f51a00e7"
+  },
+  "name": "embedded-project-init",
+  "schema_version": 1,
+  "version": "0.1.0"
+}

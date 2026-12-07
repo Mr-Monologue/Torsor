@@ -1,0 +1,19 @@
+{
+  "channel": "preview",
+  "dirs": [
+    "assets",
+    "references"
+  ],
+  "files": {
+    "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+    "README.md": "dbd623b6b1202fbbac909d853580ac12db15dec25e608baa06dfa8c23b7d7b83",
+    "SKILL.md": "86b6a3291b6a7101b375606eba99ebcedacb43e92cbe4bb4ae0e3c3ef0de7231",
+    "assets/REVIEW.md": "685ecf462f9e4fcbc31264ce089315bc0b751036a7cee0827cd7f54cb4972c15",
+    "assets/review-report.md": "8cc8df5d6b4f0ba44cedc9c3f014018ae90ee64f65c8a04aa0a2e753bf7a5ecf",
+    "references/CODE_REVIEW_STANDARD.md": "d3a8291962c5082ef94f6d117250986c26fe5638197de6c84c942640f813b480",
+    "references/EMBEDDED_REVIEW.md": "0913db31aa69c32bf49904461fc9c078567a8347593981e19d420f8ab124b3e4"
+  },
+  "name": "agent-code-review",
+  "schema_version": 1,
+  "version": "0.1.0"
+}

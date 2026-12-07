@@ -1,0 +1,11 @@
+---
+description: 项目任务分支准入、角色和里程碑交付入口
+alwaysApply: true
+---
+
+开工、恢复、切换任务及里程碑交付时按项目根 AGENTS.md 和已安装 Workflow 的任务契约检查分支、角色和实际交付目标。
+
+项目打开、任务开始/恢复、角色交接、完成/切换时，先运行 Workflow 的事件 Preflight，读取本工作树的角色与版本准入结果。按现有冻结、事务和授权作出下一步决定。
+
+@AGENTS.md
+@.agents/skills/engineering-workflow/SKILL.md
