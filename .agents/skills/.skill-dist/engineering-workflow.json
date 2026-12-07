@@ -1,0 +1,31 @@
+{
+  "channel": "preview",
+  "dirs": [
+    "assets",
+    "references",
+    "scripts"
+  ],
+  "files": {
+    "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+    "README.md": "d9e459ad1a8a705d7197f42fe1adc92a529f2dd074d94ebee239d66b00ddeaee",
+    "SKILL.md": "df6cb2812f4ed33ba4bd9be9f96804a802a12159226f5e6f79f9a75e8f320804",
+    "assets/architecture-reassessment.md": "fdd92dd13f5d191fd08475229c5f62e808a486ddc28644b755d7f92d9384bb93",
+    "assets/backlog.md": "7b74ac141308093af26850a6a0bdb1d04af456c14f2aed632c8178a12957f654",
+    "assets/project-agents.md": "185c30c31302e3f3760d7b42666e62aebf90fc46a65a746889cc9a272e410f07",
+    "assets/task-contract.json": "5ca205871bf2fe553a63a550c691f4b726582f2abe2f6acbb3d6594374b26e5c",
+    "assets/task-contract.md": "7c59d40ee4df22224891c475e51ae29248d2dec1ffd690005a5ff67988f4aad2",
+    "assets/task-state.json": "cf060af232c66eba4c3cdb1895a4c0432d8453772bcd2211f82e0a7c03cc9266",
+    "assets/workflow.mdc": "668eb65e5768d99f0c0274087e8c20fa7cffe4817098a0dd915d4e95aaad85f7",
+    "references/AGENT_ROLE_PROTOCOL.md": "24b02f5c1a57074b3e7d0143397dc58b0a72293d303119d09e8e6d7c26e97de6",
+    "references/CONVERGENCE_PROTOCOL.md": "4bfa37505d5c81355e5fa02b78581de8fb5b4234ae32e94e794c658e130792c5",
+    "references/ENGINEERING_WORKFLOW_STANDARD.md": "f0d08c4f6feda937e0622c6c6555544b9440b31c458588ce3cce82a6e41f1276",
+    "references/ROLE_SKILL_DEPLOYMENT.md": "1c002195a6a6a6982b6fc3a3657d866a4883507c53bc53e32eccdd4b8b8ff322",
+    "references/TASK_CONTRACT.md": "f002083a9a38e18fcedb34d0d649250f20d0d77586fbda7fe52631559b717a6d",
+    "scripts/lifecycle_preflight.py": "9243dab5b9b27bbf14fa1d0bfae1c286596ed1871b83f0ff6f7326cbaf9a80ac",
+    "scripts/preflight.py": "cf64a62e697d66b746c5d4eb636558630234855bc234f3f28b688f89c1d90e27",
+    "scripts/validate_state.py": "d7ea270d7642d2e110af3303763d9c1f54c98188355b899d12cdc26e4a6fd8c3"
+  },
+  "name": "engineering-workflow",
+  "schema_version": 1,
+  "version": "0.1.1"
+}

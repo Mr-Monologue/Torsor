@@ -1,0 +1,17 @@
+{
+  "channel": "stable",
+  "dirs": [
+    "adapters",
+    "adapters/cursor",
+    "references"
+  ],
+  "files": {
+    "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+    "SKILL.md": "00a12932f4b1c05296a47024fb784619e632021af85193b89f54cf1608ee68ab",
+    "adapters/cursor/git-branch-policy.mdc": "aba18aca5e36f63fd0160218f5f92cdf65ebdbedb64b290c1015681e25a78f43",
+    "references/GIT_GOVERNANCE.md": "9554ef919bea92c6d13c4f6daab9f69f261655c5b52d96d53f08ef2c0f7243b2"
+  },
+  "name": "git-governance",
+  "schema_version": 1,
+  "version": "3.0.0"
+}

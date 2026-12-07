@@ -1,0 +1,307 @@
+{
+  "recommendations": {
+    "c-module": [
+      "embedded-c-module"
+    ],
+    "embedded-fullstack": [
+      "embedded-project-init"
+    ],
+    "firmware": [
+      "embedded-project-init"
+    ],
+    "git": [
+      "git-governance"
+    ],
+    "robotics": [
+      "embedded-project-init"
+    ]
+  },
+  "releases": {
+    "v3.1.0-rc.1": {
+      "channel": "preview",
+      "commit": "b53c79a3f698b6a5df4b1004e8e7d758e89eefed",
+      "inventories": {
+        "embedded-c-module": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "1e2e5688f995cb1448f07e50a8339c4f0de3aabdd7b92ca2923ca9613fd158f3",
+          "SKILL.md": "26cdb772cd0cb67c70150d9be337b4c8a8d4d6866aff0eab90f2283daf40d595",
+          "assets/module.c.tpl": "db0d43bf2ad5d4dcbeb74defebc9767aa52c03c3ea6b246f56e8f81afcbcd2a2",
+          "assets/module.h.tpl": "88239f80ecf2774e9bbe8ba1953de8d427c9e4eec2899794634987b0147fa148",
+          "references/CHANGE_REVIEW.md": "9418e34a49321bf6727c9a8ab429ffd5d530d9c7849ba2cc379df0f8326e8a70",
+          "references/C_CODING_STANDARD.md": "1be60ff9d70986c088508b766990db24cc490ed6577ba93b9d94043fa50abb9a",
+          "references/OPEN_DECISIONS.md": "0971ead4748625f981649d9ea6d0987fc7b7325d7df0df5511b8391263104e3b",
+          "references/REVIEW_CHECKLIST.md": "c5d3663c18e57f0d46c07ccd695812e446d9dbec6dca44fa6c33fb21d61c49f1",
+          "references/STYLE_DECISION_REVIEW.md": "4ad28767bb3677cfc22b7bc3ebb63c24988a144058fa95bcba2a2dca5a490354",
+          "references/config/.clang-format": "1d2cc367b16f7c5b2f27fc4b38010f36654bdc5e9a47a6d39be1cc6a7708a1c9",
+          "references/examples/style-review/README.md": "70b55e16b78dcc204bfc471b6dc666d17e8be9bee2a9666efa6ffaa48cbd0d8b",
+          "scripts/new_c_module.py": "23b3609eb6999d20a9b206672bd0df0620b3b254487f2e9684d9e5b1b970f236"
+        },
+        "embedded-project-init": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "22680ea9af440120eeb59bf188a1746764f081648645593e04c9d9ee35246a70",
+          "SKILL.md": "fdc558982cc39c9cd80f70f7af855111e52d9fa2df5c6a4b2f51346053b8e4de",
+          "assets/profiles/embedded-fullstack.json": "0456a2192f548e09909bb3b3da02bd14ca5bb3e20df80871cd6338cbd10945dd",
+          "assets/profiles/firmware.json": "ace08595f9bdeb8fefc83127687abd96c54631261fdedbc73cd05a1e3b66850e",
+          "assets/profiles/robotics.json": "771f8fd4ab27870bfdc1601826d2da1305c112e5ce697684d677bf550924cf42",
+          "assets/templates/README.md.tpl": "642f2d326a9d5f9448a8b6f02888064549ca03a6a05b44c1b3f6d99a300bb6b2",
+          "assets/templates/gitignore.tpl": "7f08e406581a9a20acd79c96b4c176c47a956efdcb31101c48682072582409be",
+          "references/PROFILE_GUIDE.md": "981c0526378c845220c01060c9a2e8a3dfa5864d7a86ef363374a3410d5e0b78",
+          "scripts/init_project.py": "3e1cdf3d47c4232cbe88496774521ddbd2301d4b42e2d7c54bc6c1d702efa326",
+          "scripts/project_common.py": "00c6ffd703144ee7ce624cffd90445bbeda9a0e1b5fb8fc92d77618895e5ab62",
+          "scripts/validate_project.py": "1c6df12e659c4fdf1a4f7ea49d3ff970580cdeaf8a94041b68c0ccc1f51a00e7"
+        },
+        "git-governance": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "SKILL.md": "00a12932f4b1c05296a47024fb784619e632021af85193b89f54cf1608ee68ab",
+          "adapters/cursor/git-branch-policy.mdc": "aba18aca5e36f63fd0160218f5f92cdf65ebdbedb64b290c1015681e25a78f43",
+          "references/GIT_GOVERNANCE.md": "9554ef919bea92c6d13c4f6daab9f69f261655c5b52d96d53f08ef2c0f7243b2"
+        }
+      },
+      "manifest_sha256": "1734608ddd9fbc3386936ded69559c4fdfcfce8fe3acefa1f9c4de774cd72556"
+    },
+    "v3.1.0-rc.2": {
+      "channel": "preview",
+      "commit": "03e8fca20e425678141501c2ccea7d3933642d61",
+      "inventories": {
+        "embedded-c-module": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "435d4771efcb7b21ead46ee24b2f8fb586750e98aeb91202b4dfabca6565aa04",
+          "SKILL.md": "dbaf1d4d11bab4e5a18f686908c303631aaca5be058ffbb34a065799b194d110",
+          "assets/agents-c.md": "287862f2a502a72a3e437d93816898eb9d747462515ff3d047cea24d111e7242",
+          "assets/c-project.mdc": "c340558d742292741e796df6a0dd58c0a7226d86c96cc05d643556015a052dc6",
+          "assets/comments.settings.json": "fb91853f03b862801bb5716d3178aa0672ca1001e91388bc432541b245d97c11",
+          "assets/module.c.tpl": "cfb192adf9d1150e16d1116ea8b04f3d29ebe12748ffbb0b1ea08243338939b6",
+          "assets/module.h.tpl": "eb37d87bbb14b796f22fbf6f84b4fdf3ea48b8dbdf7e5e57cb2384d14e15b936",
+          "references/CHANGE_REVIEW.md": "9418e34a49321bf6727c9a8ab429ffd5d530d9c7849ba2cc379df0f8326e8a70",
+          "references/C_CODING_STANDARD.md": "afd1b155313ea6617d038d33fccccb4c32bd97b0fcb5bee60f159ea7551ffd8f",
+          "references/OPEN_DECISIONS.md": "0971ead4748625f981649d9ea6d0987fc7b7325d7df0df5511b8391263104e3b",
+          "references/REVIEW_CHECKLIST.md": "218b1a98d3b3d5ef11b7e345b32ccb81bc731cde6290fd1719bd192ca22209a1",
+          "references/STYLE_DECISION_REVIEW.md": "4ad28767bb3677cfc22b7bc3ebb63c24988a144058fa95bcba2a2dca5a490354",
+          "references/config/.clang-format": "1d2cc367b16f7c5b2f27fc4b38010f36654bdc5e9a47a6d39be1cc6a7708a1c9",
+          "references/examples/style-review/README.md": "70b55e16b78dcc204bfc471b6dc666d17e8be9bee2a9666efa6ffaa48cbd0d8b",
+          "scripts/check_quality.py": "611c8e1a1cf60c2f8ba2fc48847cee1c8818ca2692386756804d0c826e98aa5a",
+          "scripts/new_c_module.py": "23b3609eb6999d20a9b206672bd0df0620b3b254487f2e9684d9e5b1b970f236"
+        },
+        "embedded-project-init": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "22680ea9af440120eeb59bf188a1746764f081648645593e04c9d9ee35246a70",
+          "SKILL.md": "fdc558982cc39c9cd80f70f7af855111e52d9fa2df5c6a4b2f51346053b8e4de",
+          "assets/profiles/embedded-fullstack.json": "0456a2192f548e09909bb3b3da02bd14ca5bb3e20df80871cd6338cbd10945dd",
+          "assets/profiles/firmware.json": "ace08595f9bdeb8fefc83127687abd96c54631261fdedbc73cd05a1e3b66850e",
+          "assets/profiles/robotics.json": "771f8fd4ab27870bfdc1601826d2da1305c112e5ce697684d677bf550924cf42",
+          "assets/templates/README.md.tpl": "642f2d326a9d5f9448a8b6f02888064549ca03a6a05b44c1b3f6d99a300bb6b2",
+          "assets/templates/gitignore.tpl": "7f08e406581a9a20acd79c96b4c176c47a956efdcb31101c48682072582409be",
+          "references/PROFILE_GUIDE.md": "981c0526378c845220c01060c9a2e8a3dfa5864d7a86ef363374a3410d5e0b78",
+          "scripts/init_project.py": "3e1cdf3d47c4232cbe88496774521ddbd2301d4b42e2d7c54bc6c1d702efa326",
+          "scripts/project_common.py": "00c6ffd703144ee7ce624cffd90445bbeda9a0e1b5fb8fc92d77618895e5ab62",
+          "scripts/validate_project.py": "1c6df12e659c4fdf1a4f7ea49d3ff970580cdeaf8a94041b68c0ccc1f51a00e7"
+        },
+        "git-governance": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "SKILL.md": "00a12932f4b1c05296a47024fb784619e632021af85193b89f54cf1608ee68ab",
+          "adapters/cursor/git-branch-policy.mdc": "aba18aca5e36f63fd0160218f5f92cdf65ebdbedb64b290c1015681e25a78f43",
+          "references/GIT_GOVERNANCE.md": "9554ef919bea92c6d13c4f6daab9f69f261655c5b52d96d53f08ef2c0f7243b2"
+        }
+      },
+      "manifest_sha256": "379d8292910301013cbd193a51fe0948b87b4e913db852b7ccb2065a331758e9"
+    },
+    "v3.1.0-rc.3": {
+      "channel": "preview",
+      "commit": "6cc394d566307c297c15888af9685b7bb094b4f4",
+      "inventories": {
+        "agent-code-review": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "dbd623b6b1202fbbac909d853580ac12db15dec25e608baa06dfa8c23b7d7b83",
+          "SKILL.md": "86b6a3291b6a7101b375606eba99ebcedacb43e92cbe4bb4ae0e3c3ef0de7231",
+          "assets/REVIEW.md": "685ecf462f9e4fcbc31264ce089315bc0b751036a7cee0827cd7f54cb4972c15",
+          "assets/review-report.md": "8cc8df5d6b4f0ba44cedc9c3f014018ae90ee64f65c8a04aa0a2e753bf7a5ecf",
+          "references/CODE_REVIEW_STANDARD.md": "d3a8291962c5082ef94f6d117250986c26fe5638197de6c84c942640f813b480",
+          "references/EMBEDDED_REVIEW.md": "0913db31aa69c32bf49904461fc9c078567a8347593981e19d420f8ab124b3e4"
+        },
+        "embedded-c-module": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "435d4771efcb7b21ead46ee24b2f8fb586750e98aeb91202b4dfabca6565aa04",
+          "SKILL.md": "dbaf1d4d11bab4e5a18f686908c303631aaca5be058ffbb34a065799b194d110",
+          "assets/agents-c.md": "287862f2a502a72a3e437d93816898eb9d747462515ff3d047cea24d111e7242",
+          "assets/c-project.mdc": "c340558d742292741e796df6a0dd58c0a7226d86c96cc05d643556015a052dc6",
+          "assets/comments.settings.json": "fb91853f03b862801bb5716d3178aa0672ca1001e91388bc432541b245d97c11",
+          "assets/module.c.tpl": "cfb192adf9d1150e16d1116ea8b04f3d29ebe12748ffbb0b1ea08243338939b6",
+          "assets/module.h.tpl": "eb37d87bbb14b796f22fbf6f84b4fdf3ea48b8dbdf7e5e57cb2384d14e15b936",
+          "references/CHANGE_REVIEW.md": "9418e34a49321bf6727c9a8ab429ffd5d530d9c7849ba2cc379df0f8326e8a70",
+          "references/C_CODING_STANDARD.md": "afd1b155313ea6617d038d33fccccb4c32bd97b0fcb5bee60f159ea7551ffd8f",
+          "references/OPEN_DECISIONS.md": "0971ead4748625f981649d9ea6d0987fc7b7325d7df0df5511b8391263104e3b",
+          "references/REVIEW_CHECKLIST.md": "218b1a98d3b3d5ef11b7e345b32ccb81bc731cde6290fd1719bd192ca22209a1",
+          "references/STYLE_DECISION_REVIEW.md": "4ad28767bb3677cfc22b7bc3ebb63c24988a144058fa95bcba2a2dca5a490354",
+          "references/config/.clang-format": "1d2cc367b16f7c5b2f27fc4b38010f36654bdc5e9a47a6d39be1cc6a7708a1c9",
+          "references/examples/style-review/README.md": "70b55e16b78dcc204bfc471b6dc666d17e8be9bee2a9666efa6ffaa48cbd0d8b",
+          "scripts/check_quality.py": "611c8e1a1cf60c2f8ba2fc48847cee1c8818ca2692386756804d0c826e98aa5a",
+          "scripts/new_c_module.py": "23b3609eb6999d20a9b206672bd0df0620b3b254487f2e9684d9e5b1b970f236"
+        },
+        "embedded-project-init": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "22680ea9af440120eeb59bf188a1746764f081648645593e04c9d9ee35246a70",
+          "SKILL.md": "fdc558982cc39c9cd80f70f7af855111e52d9fa2df5c6a4b2f51346053b8e4de",
+          "assets/profiles/embedded-fullstack.json": "0456a2192f548e09909bb3b3da02bd14ca5bb3e20df80871cd6338cbd10945dd",
+          "assets/profiles/firmware.json": "ace08595f9bdeb8fefc83127687abd96c54631261fdedbc73cd05a1e3b66850e",
+          "assets/profiles/robotics.json": "771f8fd4ab27870bfdc1601826d2da1305c112e5ce697684d677bf550924cf42",
+          "assets/templates/README.md.tpl": "642f2d326a9d5f9448a8b6f02888064549ca03a6a05b44c1b3f6d99a300bb6b2",
+          "assets/templates/gitignore.tpl": "7f08e406581a9a20acd79c96b4c176c47a956efdcb31101c48682072582409be",
+          "references/PROFILE_GUIDE.md": "981c0526378c845220c01060c9a2e8a3dfa5864d7a86ef363374a3410d5e0b78",
+          "scripts/init_project.py": "3e1cdf3d47c4232cbe88496774521ddbd2301d4b42e2d7c54bc6c1d702efa326",
+          "scripts/project_common.py": "00c6ffd703144ee7ce624cffd90445bbeda9a0e1b5fb8fc92d77618895e5ab62",
+          "scripts/validate_project.py": "1c6df12e659c4fdf1a4f7ea49d3ff970580cdeaf8a94041b68c0ccc1f51a00e7"
+        },
+        "engineering-workflow": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "cc01071a522b1e5d8370033d23bcd1abe19e2659c37c1bdc07047e14264dc0bb",
+          "SKILL.md": "95db6e4e595c75cd608900371bff715ed2e8820351c70982cab322c0c117b652",
+          "assets/architecture-reassessment.md": "fdd92dd13f5d191fd08475229c5f62e808a486ddc28644b755d7f92d9384bb93",
+          "assets/backlog.md": "7b74ac141308093af26850a6a0bdb1d04af456c14f2aed632c8178a12957f654",
+          "assets/project-agents.md": "b9de1cbe9167d6d62726f68f91da86c6eac97d064b1296192cec279673e83d3c",
+          "assets/task-contract.json": "5ca205871bf2fe553a63a550c691f4b726582f2abe2f6acbb3d6594374b26e5c",
+          "assets/task-contract.md": "7c59d40ee4df22224891c475e51ae29248d2dec1ffd690005a5ff67988f4aad2",
+          "assets/task-state.json": "cf060af232c66eba4c3cdb1895a4c0432d8453772bcd2211f82e0a7c03cc9266",
+          "assets/workflow.mdc": "d9dd4b43feb85e5cd2f9ade09cb246899894ca62b122a4b0595466a35eecce37",
+          "references/AGENT_ROLE_PROTOCOL.md": "24b02f5c1a57074b3e7d0143397dc58b0a72293d303119d09e8e6d7c26e97de6",
+          "references/CONVERGENCE_PROTOCOL.md": "4bfa37505d5c81355e5fa02b78581de8fb5b4234ae32e94e794c658e130792c5",
+          "references/ENGINEERING_WORKFLOW_STANDARD.md": "f0d08c4f6feda937e0622c6c6555544b9440b31c458588ce3cce82a6e41f1276",
+          "references/ROLE_SKILL_DEPLOYMENT.md": "bbe0079619b72efde76df14e94a673123496b828ad6b6da9eb88c7c4a21b7ab1",
+          "references/TASK_CONTRACT.md": "f002083a9a38e18fcedb34d0d649250f20d0d77586fbda7fe52631559b717a6d",
+          "scripts/preflight.py": "4ae56a4d31978e85e980416c0d5ff35a119eb5fab605bb3e09b16e067dc2c694",
+          "scripts/validate_state.py": "d7ea270d7642d2e110af3303763d9c1f54c98188355b899d12cdc26e4a6fd8c3"
+        },
+        "git-governance": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "SKILL.md": "00a12932f4b1c05296a47024fb784619e632021af85193b89f54cf1608ee68ab",
+          "adapters/cursor/git-branch-policy.mdc": "aba18aca5e36f63fd0160218f5f92cdf65ebdbedb64b290c1015681e25a78f43",
+          "references/GIT_GOVERNANCE.md": "9554ef919bea92c6d13c4f6daab9f69f261655c5b52d96d53f08ef2c0f7243b2"
+        }
+      },
+      "manifest_sha256": "81f7773c1f1d0693ce258d92bffff6824876d02415e6b4408d0a01434a46d08e"
+    },
+    "v3.1.0-rc.4": {
+      "channel": "preview",
+      "commit": "98cccf0aa99f6a0aae1a1f76de595560244f4863",
+      "inventories": {
+        "agent-code-review": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "dbd623b6b1202fbbac909d853580ac12db15dec25e608baa06dfa8c23b7d7b83",
+          "SKILL.md": "86b6a3291b6a7101b375606eba99ebcedacb43e92cbe4bb4ae0e3c3ef0de7231",
+          "assets/REVIEW.md": "685ecf462f9e4fcbc31264ce089315bc0b751036a7cee0827cd7f54cb4972c15",
+          "assets/review-report.md": "8cc8df5d6b4f0ba44cedc9c3f014018ae90ee64f65c8a04aa0a2e753bf7a5ecf",
+          "references/CODE_REVIEW_STANDARD.md": "d3a8291962c5082ef94f6d117250986c26fe5638197de6c84c942640f813b480",
+          "references/EMBEDDED_REVIEW.md": "0913db31aa69c32bf49904461fc9c078567a8347593981e19d420f8ab124b3e4"
+        },
+        "embedded-c-module": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "435d4771efcb7b21ead46ee24b2f8fb586750e98aeb91202b4dfabca6565aa04",
+          "SKILL.md": "dbaf1d4d11bab4e5a18f686908c303631aaca5be058ffbb34a065799b194d110",
+          "assets/agents-c.md": "287862f2a502a72a3e437d93816898eb9d747462515ff3d047cea24d111e7242",
+          "assets/c-project.mdc": "c340558d742292741e796df6a0dd58c0a7226d86c96cc05d643556015a052dc6",
+          "assets/comments.settings.json": "fb91853f03b862801bb5716d3178aa0672ca1001e91388bc432541b245d97c11",
+          "assets/module.c.tpl": "cfb192adf9d1150e16d1116ea8b04f3d29ebe12748ffbb0b1ea08243338939b6",
+          "assets/module.h.tpl": "eb37d87bbb14b796f22fbf6f84b4fdf3ea48b8dbdf7e5e57cb2384d14e15b936",
+          "references/CHANGE_REVIEW.md": "9418e34a49321bf6727c9a8ab429ffd5d530d9c7849ba2cc379df0f8326e8a70",
+          "references/C_CODING_STANDARD.md": "afd1b155313ea6617d038d33fccccb4c32bd97b0fcb5bee60f159ea7551ffd8f",
+          "references/OPEN_DECISIONS.md": "0971ead4748625f981649d9ea6d0987fc7b7325d7df0df5511b8391263104e3b",
+          "references/REVIEW_CHECKLIST.md": "218b1a98d3b3d5ef11b7e345b32ccb81bc731cde6290fd1719bd192ca22209a1",
+          "references/STYLE_DECISION_REVIEW.md": "4ad28767bb3677cfc22b7bc3ebb63c24988a144058fa95bcba2a2dca5a490354",
+          "references/config/.clang-format": "1d2cc367b16f7c5b2f27fc4b38010f36654bdc5e9a47a6d39be1cc6a7708a1c9",
+          "references/examples/style-review/README.md": "70b55e16b78dcc204bfc471b6dc666d17e8be9bee2a9666efa6ffaa48cbd0d8b",
+          "scripts/check_quality.py": "611c8e1a1cf60c2f8ba2fc48847cee1c8818ca2692386756804d0c826e98aa5a",
+          "scripts/new_c_module.py": "23b3609eb6999d20a9b206672bd0df0620b3b254487f2e9684d9e5b1b970f236"
+        },
+        "embedded-project-init": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "22680ea9af440120eeb59bf188a1746764f081648645593e04c9d9ee35246a70",
+          "SKILL.md": "fdc558982cc39c9cd80f70f7af855111e52d9fa2df5c6a4b2f51346053b8e4de",
+          "assets/profiles/embedded-fullstack.json": "0456a2192f548e09909bb3b3da02bd14ca5bb3e20df80871cd6338cbd10945dd",
+          "assets/profiles/firmware.json": "ace08595f9bdeb8fefc83127687abd96c54631261fdedbc73cd05a1e3b66850e",
+          "assets/profiles/robotics.json": "771f8fd4ab27870bfdc1601826d2da1305c112e5ce697684d677bf550924cf42",
+          "assets/templates/README.md.tpl": "642f2d326a9d5f9448a8b6f02888064549ca03a6a05b44c1b3f6d99a300bb6b2",
+          "assets/templates/gitignore.tpl": "7f08e406581a9a20acd79c96b4c176c47a956efdcb31101c48682072582409be",
+          "references/PROFILE_GUIDE.md": "981c0526378c845220c01060c9a2e8a3dfa5864d7a86ef363374a3410d5e0b78",
+          "scripts/init_project.py": "3e1cdf3d47c4232cbe88496774521ddbd2301d4b42e2d7c54bc6c1d702efa326",
+          "scripts/project_common.py": "00c6ffd703144ee7ce624cffd90445bbeda9a0e1b5fb8fc92d77618895e5ab62",
+          "scripts/validate_project.py": "1c6df12e659c4fdf1a4f7ea49d3ff970580cdeaf8a94041b68c0ccc1f51a00e7"
+        },
+        "engineering-workflow": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "README.md": "d9e459ad1a8a705d7197f42fe1adc92a529f2dd074d94ebee239d66b00ddeaee",
+          "SKILL.md": "df6cb2812f4ed33ba4bd9be9f96804a802a12159226f5e6f79f9a75e8f320804",
+          "assets/architecture-reassessment.md": "fdd92dd13f5d191fd08475229c5f62e808a486ddc28644b755d7f92d9384bb93",
+          "assets/backlog.md": "7b74ac141308093af26850a6a0bdb1d04af456c14f2aed632c8178a12957f654",
+          "assets/project-agents.md": "185c30c31302e3f3760d7b42666e62aebf90fc46a65a746889cc9a272e410f07",
+          "assets/task-contract.json": "5ca205871bf2fe553a63a550c691f4b726582f2abe2f6acbb3d6594374b26e5c",
+          "assets/task-contract.md": "7c59d40ee4df22224891c475e51ae29248d2dec1ffd690005a5ff67988f4aad2",
+          "assets/task-state.json": "cf060af232c66eba4c3cdb1895a4c0432d8453772bcd2211f82e0a7c03cc9266",
+          "assets/workflow.mdc": "668eb65e5768d99f0c0274087e8c20fa7cffe4817098a0dd915d4e95aaad85f7",
+          "references/AGENT_ROLE_PROTOCOL.md": "24b02f5c1a57074b3e7d0143397dc58b0a72293d303119d09e8e6d7c26e97de6",
+          "references/CONVERGENCE_PROTOCOL.md": "4bfa37505d5c81355e5fa02b78581de8fb5b4234ae32e94e794c658e130792c5",
+          "references/ENGINEERING_WORKFLOW_STANDARD.md": "f0d08c4f6feda937e0622c6c6555544b9440b31c458588ce3cce82a6e41f1276",
+          "references/ROLE_SKILL_DEPLOYMENT.md": "1c002195a6a6a6982b6fc3a3657d866a4883507c53bc53e32eccdd4b8b8ff322",
+          "references/TASK_CONTRACT.md": "f002083a9a38e18fcedb34d0d649250f20d0d77586fbda7fe52631559b717a6d",
+          "scripts/lifecycle_preflight.py": "9243dab5b9b27bbf14fa1d0bfae1c286596ed1871b83f0ff6f7326cbaf9a80ac",
+          "scripts/preflight.py": "cf64a62e697d66b746c5d4eb636558630234855bc234f3f28b688f89c1d90e27",
+          "scripts/validate_state.py": "d7ea270d7642d2e110af3303763d9c1f54c98188355b899d12cdc26e4a6fd8c3"
+        },
+        "git-governance": {
+          "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+          "SKILL.md": "00a12932f4b1c05296a47024fb784619e632021af85193b89f54cf1608ee68ab",
+          "adapters/cursor/git-branch-policy.mdc": "aba18aca5e36f63fd0160218f5f92cdf65ebdbedb64b290c1015681e25a78f43",
+          "references/GIT_GOVERNANCE.md": "9554ef919bea92c6d13c4f6daab9f69f261655c5b52d96d53f08ef2c0f7243b2"
+        }
+      },
+      "manifest_sha256": "ada5b6fb4497d9bf1cd20ce4936e618943892bafa9a873bfa5aa00d49cf511c1"
+    }
+  },
+  "repository": "Mr-Monologue/universal-git-governance",
+  "schema_version": 1,
+  "skills": {
+    "agent-code-review": {
+      "channel": "preview",
+      "compatibility": {
+        "codex": "Native acceptance PARTIAL; see W04",
+        "cursor": "Scoped USER_REPORTED evidence; see W04",
+        "github-copilot": "NOT RUN"
+      },
+      "description": "只读变更审查、增量复核和解释"
+    },
+    "embedded-c-module": {
+      "channel": "preview",
+      "compatibility": {
+        "codex": "historical scoped acceptance; see handbook",
+        "cursor": "3.24.18 Windows x64 USER_REPORTED read-only; generation limitations",
+        "github-copilot": "NOT RUN"
+      },
+      "description": "Draft 嵌入式 C 模块工作流与 C/H 骨架生成"
+    },
+    "embedded-project-init": {
+      "channel": "preview",
+      "compatibility": {
+        "codex": "historical scoped acceptance; see handbook",
+        "cursor": "3.24.18 Windows x64 USER_REPORTED read-only; generation limitations",
+        "github-copilot": "NOT RUN"
+      },
+      "description": "Draft 三种 Profile 的安全工程目录初始化"
+    },
+    "engineering-workflow": {
+      "channel": "preview",
+      "compatibility": {
+        "codex": "Native acceptance PARTIAL; see W04",
+        "cursor": "Scoped USER_REPORTED evidence; see W04",
+        "github-copilot": "NOT RUN"
+      },
+      "description": "任务契约、角色分工、交付和状态验证"
+    },
+    "git-governance": {
+      "channel": "stable",
+      "compatibility": {
+        "codex": "historical scoped acceptance; see handbook",
+        "cursor": "3.24.18 Windows x64 USER_REPORTED read-only; generation limitations",
+        "github-copilot": "NOT RUN"
+      },
+      "description": "Git 分支、提交、集成和发布治理"
+    }
+  }
+}

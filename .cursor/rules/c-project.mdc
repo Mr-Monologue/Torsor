@@ -1,0 +1,7 @@
+---
+description: 手写 C/H 的项目规范入口
+globs: "**/*.{c,h}"
+alwaysApply: false
+---
+
+先核对项目 AGENTS.md 中的手写源码和生成区边界，再读取项目内 .agents/skills/embedded-c-module/SKILL.md，按其中的开发前、开发中和交付前步骤执行。以项目正式规则和本次授权为准。
