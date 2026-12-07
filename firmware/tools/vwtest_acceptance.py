@@ -19,12 +19,15 @@ HOST_LOGS = Path("firmware/logs/host")
 CUBEMX = Path("firmware/cubemx/Torsor_Board")
 IOC = CUBEMX / "Torsor_Board.ioc"
 TIM6_TEST = Path("firmware/tools/vwtest_tim6")
-READOUT_TEST = "firmware/tools/pr60_vw_readout_test.py"
 READOUT_INPUTS = (
-    READOUT_TEST, "firmware/tools/pr60_serial_report.py", "firmware/tools/pr60_vw_readout.py",
+    "firmware/tools/pr60_vw_readout_test.py", "firmware/tools/pr60_serial_report.py",
+    "firmware/tools/pr60_vw_readout.py", "firmware/tools/pr60_handturn_test.py",
+    "firmware/tools/pr60_handturn.py",
     "firmware/artifacts/PR60-vwtest-release-20261202-215746/HOST_READOUT_EXAMPLE.txt",
 )
 CASES = (
+    ("vbus-obs", Path("firmware/tools/vbus_obs_test.c"), ()),
+    ("encoder-obs", Path("firmware/tools/encoder_obs_test.c"), ()),
     ("app-and-independent", HOST_LOGS / "PR60-vwtest-215746/vw_host_review.c", ()),
     ("transitions", HOST_LOGS / "PR60-vwtest-221604/vw_transition_review.c", ()),
     ("shutdown", HOST_LOGS / "PR60-vwtest-223601/vw_shutdown_review.c", ("-Wl,--wrap=Board_Pwm_SetDutyUVW",)),
@@ -49,12 +52,14 @@ SOURCES = (
     "firmware/app/app_vw_probe.c", "firmware/board/board_current.c",
     "firmware/board/board_console.c", "firmware/board/board_uart_rx.c",
     "firmware/board/board_deadline.c", "firmware/board/board_vbus.c",
+    "firmware/board/board_encoder.c",
     "firmware/foc/foc_openloop.c", "firmware/foc/foc_svpwm.c",
 )
 FLAGS = (
     "-std=c11", "-Wall", "-Wextra", "-O0", "-DAPP_OPENLOOP_TEST",
     "-DAPP_OC_SNAP_TEST", "-DBOARD_CONSOLE_TEST", "-DBOARD_UART_RX_HOST_TEST",
     "-DBOARD_CURRENT_HOST_TEST", "-DBOARD_VBUS_HOST_TEST",
+    "-DBOARD_ENCODER_HOST_TEST",
     "-Ifirmware/tools", "-Ifirmware/app",
     "-Ifirmware/board", "-Ifirmware/foc",
 )
@@ -177,7 +182,8 @@ def main():
                 record = run_case(case, gcc, env, Path(build), log_dir)
                 result["cases"][case[0]] = record
                 print(f"{case[0]}  compile={record['compile_exit']}  test={record['test_exit']}", flush=True)
-        command = [sys.executable, "-B", READOUT_TEST]
+        command = [sys.executable, "-B", "-m", "unittest", "discover",
+                   "-s", "firmware/tools", "-p", "pr60_*_test.py"]
         with (log_dir / "serial-readout.txt").open("wb") as log:
             readout = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=60)
         result["cases"]["serial-readout"] = {"command": command, "test_exit": readout.returncode}

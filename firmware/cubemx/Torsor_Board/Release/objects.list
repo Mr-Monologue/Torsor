@@ -43,5 +43,6 @@
 "./board/board_sample_verify.o"
 "./board/board_uart_rx.o"
 "./board/board_vbus.o"
+"./board/board_encoder.o"
 "./foc/foc_openloop.o"
 "./foc/foc_svpwm.o"
