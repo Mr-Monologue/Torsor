@@ -52,6 +52,15 @@ extern "C" {
 #define APP_CFG_SAMPLE_START_MAX_AGE_MS   50U
 
 /*
+ * 停机母线电压（ADC1 规则 IN4）：
+ * - 仅 IDLE/STOPPED 且硬件 MOE=0 时后台单次转换，建议 100 ms 周期
+ * - bus_mV=(raw*36300U+2047U)/4095U；STATUS.V 仍为指令电压，SVPWM 用 APP_CFG_VDC_V
+ */
+#define APP_CFG_VBUS_PERIOD_MS            100U
+#define APP_CFG_VBUS_MAX_AGE_MS           500U
+#define APP_CFG_VBUS_CONV_TIMEOUT_MS      5U
+
+/*
  * VWTEST：一次触发的 ±π/2 固定矢量双向探流。
  * - 正常采样/激励目标：320 拍 @20 kHz = 16 ms（生产默认）
  * - 硬截止：CubeMX TIM6 OPM（PSC=16999, ARR=189 → 标称 19.0 ms）；未配置时 Request 拒启

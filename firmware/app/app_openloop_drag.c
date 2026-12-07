@@ -16,6 +16,7 @@
 #include "board_deadline.h"
 #include "board_pwm.h"
 #include "board_uart_rx.h"
+#include "board_vbus.h"
 #include "foc_openloop.h"
 #include "foc_svpwm.h"
 
@@ -66,6 +67,7 @@ static uint8_t s_cmd_vw_mode;  /* 1=正在收集 VWTEST 行 */
 typedef struct
 {
   Board_CurrentObs_t obs;
+  Board_VbusSample_t vbus;
   uint8_t stage;
   uint8_t moe;
   uint8_t stop_reason;
@@ -80,7 +82,7 @@ typedef struct
 
 static uint8_t s_query_want;     /* 1=等待抓取/打印 */
 static uint8_t s_query_have;     /* 1=已抓住同份快照 */
-static uint8_t s_query_line;     /* 0=STATUS 1=I_OBS */
+static uint8_t s_query_line;     /* 0=STATUS 1=I_OBS 2=VBUS */
 static App_QuerySnap_t s_query;
 
 #if defined(APP_OPENLOOP_TEST)
@@ -492,6 +494,7 @@ static uint8_t App_CaptureQuerySnap(void)
 
   pk = Board_Current_GetPeaks();
   s_query.obs = obs;
+  Board_Vbus_Copy(&s_query.vbus, HAL_GetTick());
   s_query.stage = g_app_stage;
   s_query.moe = Board_Pwm_IsOutputEnabled();
   s_query.stop_reason = g_app_stop_reason;
@@ -502,7 +505,7 @@ static uint8_t App_CaptureQuerySnap(void)
   }
   s_query.f_target_mHz = (int32_t)(s_f_target_hz * 1000.0f);
   s_query.f_now_mHz = (int32_t)(s_f_cmd * 1000.0f);
-  s_query.v_mV = (int32_t)(s_v_cmd * 1000.0f);
+  s_query.v_mV = (int32_t)(s_v_cmd * 1000.0f); /* 指令电压，非母线观测 */
   s_query.pk_u_mA = (int32_t)(pk->i_u_peak_a * 1000.0f);
   s_query.pk_v_mA = (int32_t)(pk->i_v_peak_a * 1000.0f);
   s_query.pk_w_mA = (int32_t)(pk->i_w_peak_a * 1000.0f);
@@ -613,10 +616,34 @@ static void App_PollQueryPrint(void)
     {
       return;
     }
+    s_query_line = 2U;
+  }
+
+  if (s_query_line == 2U)
+  {
+    const Board_VbusSample_t *vb = &s_query.vbus;
+    n = snprintf(line, sizeof(line),
+                 "APP: VBUS id=%lu raw=%u mV=%lu valid=%u age_ms=%lu reason=%s\r\n",
+                 (unsigned long)o->record_id,
+                 (unsigned)vb->raw,
+                 (unsigned long)vb->mV,
+                 (unsigned)vb->valid,
+                 (unsigned long)vb->age_ms,
+                 Board_Vbus_ReasonName(vb->reason));
+    if ((n <= 0) || (n >= (int)sizeof(line)))
+    {
+      s_query_want = 0U;
+      s_query_have = 0U;
+      return;
+    }
+    if (Board_Console_TryPrint(line) == 0U)
+    {
+      return;
+    }
     s_query_want = 0U;
     s_query_have = 0U;
     s_query_line = 0U;
-    /* STATUS/I_OBS 之后续打 VW 两段（同一试次可重复 ?） */
+    /* STATUS/I_OBS/VBUS 之后续打 VW 两段（同一试次可重复 ?） */
     App_VwProbe_BeginQueryPrint();
   }
 }
@@ -1125,6 +1152,10 @@ void App_OpenloopDrag_Init(void)
   App_VwProbe_Init();
   Board_Current_Init(APP_CFG_CURRENT_A_PER_COUNT);
   Board_Current_SetStartMaxAgeMs(APP_CFG_SAMPLE_START_MAX_AGE_MS);
+  Board_Vbus_Init();
+  Board_Vbus_SetTiming(APP_CFG_VBUS_PERIOD_MS,
+                       APP_CFG_VBUS_MAX_AGE_MS,
+                       APP_CFG_VBUS_CONV_TIMEOUT_MS);
   Board_Pwm_Init(App_OnPwmIsr);
 
   Board_Current_OffsetCal_Start(APP_CFG_OFFSET_SAMPLES,
@@ -1163,6 +1194,16 @@ void App_OpenloopDrag_Poll(void)
    * 停机判龄：即使 TIM1/ADC 回调全停，也按 HAL 毫秒推进过期锁存。
    */
   Board_Current_PollExpiry(HAL_GetTick());
+  {
+    uint8_t vbus_allow = 0U;
+    if (((g_app_stage == (uint8_t)APP_STAGE_IDLE) ||
+         (g_app_stage == (uint8_t)APP_STAGE_STOPPED)) &&
+        (Board_Pwm_GetMoeHw() == 0U))
+    {
+      vbus_allow = 1U;
+    }
+    Board_Vbus_Poll(HAL_GetTick(), vbus_allow);
+  }
 #if defined(APP_OPENLOOP_TEST) && !defined(BOARD_DEADLINE_UNCONFIGURED)
   Board_Deadline_HostOnTick(HAL_GetTick());
 #endif

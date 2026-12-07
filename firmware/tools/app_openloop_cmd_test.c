@@ -4,12 +4,13 @@
  *
  *   gcc -std=c11 -Wall -Wextra -O0 ^
  *       -DAPP_OPENLOOP_TEST -DAPP_OC_SNAP_TEST -DBOARD_CONSOLE_TEST ^
- *       -DBOARD_UART_RX_HOST_TEST -DBOARD_CURRENT_HOST_TEST ^
+ *       -DBOARD_UART_RX_HOST_TEST -DBOARD_CURRENT_HOST_TEST -DBOARD_VBUS_HOST_TEST ^
  *       -I../app -I../board -I../foc -I. ^
  *       -o app_openloop_cmd_test.exe ^
  *       app_openloop_cmd_test.c ../app/app_openloop_drag.c ../app/app_oc_snapshot.c ^
  *       ../app/app_vw_probe.c ^
  *       ../board/board_current.c ../board/board_console.c ../board/board_uart_rx.c ^
+ *       ../board/board_deadline.c ../board/board_vbus.c ^
  *       ../foc/foc_openloop.c ../foc/foc_svpwm.c -lm
  */
 
@@ -26,6 +27,7 @@
 #include "board_current.h"
 #include "board_pwm.h"
 #include "board_uart_rx.h"
+#include "board_vbus.h"
 #include "usart.h"
 
 UART_HandleTypeDef huart1;
@@ -380,21 +382,25 @@ static void test_query_copy_retry(void)
   expect(strstr(Board_Console_HostWire(), "raw=2100/2101/2102") != 0, "QR coherent raw");
 }
 
-/** TX 缓冲紧张时分片重试；STATUS 与 I_OBS 同 id */
+/** TX 缓冲紧张时分片重试；STATUS / I_OBS / VBUS 同 id */
 static void test_query_tx_retry(void)
 {
   host_set_tick(80U);
   App_OpenloopDrag_Init();
   host_arm_healthy_now(1999U, 2000U, 2001U);
+  Board_Vbus_HostArmResult(1U, 1U);
+  App_OpenloopDrag_Poll();
   Board_UartRx_HostSetCap(1);
   Board_Console_HostResetWire();
   Board_Console_HostSetTxBudget(12); /* 每 Poll 少送，迫使 TryPrint 重试 */
   feed_str_limited("?");
-  pump(200);
+  pump(400);
   expect(strstr(Board_Console_HostWire(), "APP: STATUS") != 0, "QT has STATUS");
   expect(strstr(Board_Console_HostWire(), "APP: I_OBS id=") != 0, "QT has I_OBS");
+  expect(strstr(Board_Console_HostWire(), "APP: VBUS id=") != 0, "QT has VBUS");
   expect(strstr(Board_Console_HostWire(), "raw=1999/2000/2001") != 0, "QT STATUS same raw");
   expect(strstr(Board_Console_HostWire(), "sameTrig=0") != 0, "QT sameTrig");
+  expect(strstr(Board_Console_HostWire(), "mV=9") != 0, "QT VBUS mV");
 }
 
 /** 查询输出进行中仍可 '0' 停机 */

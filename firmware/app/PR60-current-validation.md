@@ -10,6 +10,39 @@
 | 读出并解释三相反馈 | 已回放 10 对实板记录，并在主机走通 ADC 读值、去偏、换算与发布。新样本、保留值和削顶对照的结果见下文。 | 为 V/W 定向通流提供逐相原始码、软件符号和零点对照。 |
 | V/W 双向判向 | 19:56 Release 已接入 CubeMX 的 htim6。用户烧录，J-Link 七段 Verify 通过。20:25 实板停机查询 4/4 对同 id 回包，3 组齐套新样本接近零偏。 | 带功率触发等待 20 ms 时限依据、相线限流和工况确认，实物方向与增益待测。 |
 
+### 停机母线电压观测（2026-12-06）
+
+基线 `3f73318`。工程目标为停机、硬件 MOE=0 时，一次 `?` 同时读到母线原始码、标称电压、有效状态，并能从相同工况的查询中看到三相注入采样继续更新。此项独立于磁编和 V/W 通流，可给后续调制母线输入评估提供依据。18:28 Release 已烧录并 Verify OK。22.00 V 实板工作点的停机观测与同期三相更新通过，固件读数高 223 mV，绝对精度待标定。个人目标为独立推导 mV/count 并解释母线样本年龄与查询时刻的关系，独立复述待版本收口。
+
+**硬件依据。** 用户的 `K:/下载/reborn-V1.pdf` 标题栏为 P1.1、V1.0、2026-11-04，文件 SHA-256 为 `8D516259D761C80D10D34C66C66C80B86502E34F7F813223EE2663EE285974E6`。第 2 页“供电电压采集”由 POWER 经 R69（10 kΩ）到 ADC_POWER，再经 R83（1 kΩ）到 GND。C91（100 nF）自采样点接地。第 1 页 ADC_POWER 进 U1 第 11 脚 PA3；VCC3.3 经 R15（10 Ω）给 VDDA 去耦，VREF+ 与 VDDA 相连。独立的 EDA 工程 `O:/reborn大侠FOC硬件资料/硬件资料/PCB工程/PCB工程/G4-V1电机驱动器.epro` 给出相同的位号和阻值，两只电阻物料分别为 RT0603BRD0710KL、RT0603BRD071KL，均标称 ±0.1%。先前实测 VREF+、VDDA 均为 3.3 V，对应历史 OC_U 工况。本轮换算使用标称 VREF+=3300 mV。[历史参考电压](PR60-baseline.md)
+
+**换算示例（理论）。** 采用工程 LL 的 12 位满码 4095 约定。采样点电压为母线的 1/11，计算 `bus_mV=(raw*36300U+2047U)/4095U`，仅在最后一步取整。每码对应母线约 8.86447 mV。若 POWER 为 22.000 V，ADC_POWER 理想为 2.000 V，原始码约 2482，串口应为 22002 mV。电阻两端取反向容差时还原倍率范围为 10.98002～11.02002；单看分压对 22 V 的影响约 ±40 mV。对照台源时另计参考电压、ADC 和参考仪表的误差。U20 的 ±2% 规格有 25 °C、100 mA 等条件，且 R15 在 VDDA 供电路径上；实际工作点可用同期 VREF+ 测值及仪表精度约束这一项。精度依据不足时，仅判读数与注入链路是否通过，电压精度记待定。[LL 换算](../cubemx/Torsor_Board/Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_adc.h#L3349) · [U20 厂商电气特性第 4 页](https://xonstorage.z8.web.core.windows.net/pdf/changjingelectronicstechnology_cj6109a33p_apr22_xonlink.pdf#page=4)
+
+**软件与共用验收。** ADC1 规则 Rank 1 为 IN4，单次软件启动、12 位右对齐、47.5 周期。停机后台发起规则转换，完成时读取 DR 并缓存；查询冻结缓存，原 STATUS 和 I_OBS 成对输出，再单列 VBUS。保护和后台轮询必须能持续运行。起动、失败、超时和恢复各路径均只处理规则组，保留 TIM1 触发的三路注入通道与信号。此 HAL 的 `HAL_ADC_Stop` 会停止两组；实现仅用 `HAL_ADC_Start` / 读 DR / 必要时 `HAL_ADCEx_RegularStop`。旧查询回放 id=2042093 有一对 STATUS/I_OBS 和齐套注入样本，无 VBUS。Cursor 共用入口 `firmware/tools/vbus_obs_test.c`：2026-12-06 **48/48**、退出码 0。同候选 `vwtest_acceptance.py` **HOST PASS**；`app_openloop_cmd_test` **273/273**。[ADC 配置](../cubemx/Torsor_Board/Src/adc.c#L100) · [HAL 停止路径](../cubemx/Torsor_Board/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.c#L1365) · [基线原始回包](../logs/serial/20261203-202530-998-COM3-0d74efc5/wire.jsonl)
+
+**Release 候选（2026-12-06）**　目录 [`../artifacts/PR60-vbus-release-20261206-182804`](../artifacts/PR60-vbus-release-20261206-182804)。HEX SHA-256 `2E04CF71C5631861C7108D3ACFDA0968AA473E419B5C3AA10150ADC0F5154316`，ELF SHA-256 `4F3D23B9FF8F72D21508723CC64766714DAF476B1D77BB9ECA412BB3DA8DC33F`。构建日志见同目录 `BUILD_make.log`。时间判定：超时后才处理的 EOC 记 `TIMEOUT`（不得恢复 valid）；100 ms 周期用 uint32 经过时间，可跨 tick 回绕。`vbus_obs_test` **52/52**；`vwtest_acceptance` HOST PASS；`app_openloop_cmd_test` 273/273。源码相对 `3f73318` 未提交。
+
+**18:07 候选独立复验，待修后烧录。** HEX、ELF 哈希与交付一致，ELF 可加载节的 40612 个 Flash 字节与 HEX 逐地址一致。GCC 13.1 重新编译后原母线入口 48/48、旧命令入口 273/273 通过；按候选随附清单比对的 VW/串口共用回归 9/9 通过。规则组读取 DR，板级超时调用本工程 HAL 的 regular-only 停止路径；注入组在目标板持续更新仍待实测。[同候选复验](../logs/host/PR60-vwtest-acceptance/20261206-181612-jner8_vf/result.json) · [命令回归](../logs/host/PR60-vwtest-acceptance/20261206-181612-jner8_vf/app_openloop_cmd_test-review.txt)
+
+对时间判定做了两组主机回放，保留在原母线入口，扩展后 50/52、退出码 1。第一组保持 IDLE、MOE=0，1000 ms 启动转换，1001 ms 就绪，后台到 1601 ms 才读取，查询实际返回 `raw=2482 mV=22002 valid=1 age_ms=0 reason=OK`。现有 WAIT 分支先接受 EOC 并用读取时刻重记样本，绕过 5 ms 超时，600 ms 旧样本也通过 500 ms 判龄。此项阻断把电压与同期台源工作点配对。第二组在毫秒计数回绕前 40 ms 读样，1 ms 后即再次发起转换，违反 100 ms 周期。两者交 Cursor 一次修正。复验要求超期结果不充当新样本、新转换恢复、跨回绕按周期启动。实板仅在修正候选复验后安排一次烧录。[母线共用入口](../tools/vbus_obs_test.c) · [两项失败回放](../logs/host/PR60-vwtest-acceptance/20261206-181612-jner8_vf/vbus_obs_test-review.txt)
+
+**18:28 修正版独立复验通过。** Codex 核对了上述两件制品的 SHA-256，ELF 加载到 Flash 的 40668 个字节与 HEX 逐地址一致。从当前源码重编，母线观测 52/52、旧命令 273/273 通过。600 ms 后才处理的 EOC 返回 TIMEOUT，下一次及时完成的新转换恢复有效。计时回绕后仅过 1 ms 时启动计数保持原值，满 100 ms 时恰好新增一次。VW 与串口共用入口按本候选随附记录比对，9/9 组通过，三项均以 0 退出。[母线回放](../logs/host/PR60-vwtest-acceptance/20261206-183848-1aql1gpe/vbus_obs_test-review.txt) · [旧命令回归](../logs/host/PR60-vwtest-acceptance/20261206-183848-1aql1gpe/app_openloop_cmd_test-review.txt) · [共用入口结果](../logs/host/PR60-vwtest-acceptance/20261206-183848-1aql1gpe/result.json)
+
+**22.00 V 实板验收（2026-12-06）。** 用户确认烧录 18:28 Release、Verify OK，台源实读 22.00 V。关联 HEX 的 SHA-256 为 `2E04CF71C5631861C7108D3ACFDA0968AA473E419B5C3AA10150ADC0F5154316`。原始串口日志头的 `local_sha256` 由脚本从本地 Debug 路径读取，烧录关联依据为指定 Release 和用户的 Verify 回报。
+
+COM3 每次只发送一个 `0x3F`。六次 STATUS / I_OBS / VBUS 均按相同 id 配齐，均为 IDLE、moe=0、cal=READY，指令电压 V=0.000 V。六笔母线读数均为 raw=2507、22223 mV、valid=1、reason=OK。各次间隔均超过 100 ms 采样周期，固件报告的母线样本年龄为 45～85 ms。三笔 I_OBS 是齐套新样本，另三笔是保留值。下表时间为主机采集时间（UTC+8），拍归属另验。
+
+| 原始回包 | 三行共同 id | VBUS 年龄（ms） | I_OBS upd / jeoc |
+|---|---:|---:|---|
+| [18:44:02](../logs/serial/20261206-184402-226-COM3-9d3dce62/wire.jsonl) | 1473180 | 59 | 1 / 0x07 |
+| [18:44:20](../logs/serial/20261206-184420-521-COM3-db3ebf9a/wire.jsonl) | 1837474 | 74 | 1 / 0x07 |
+| [18:44:25](../logs/serial/20261206-184425-905-COM3-77645ca5/wire.jsonl) | 1945697 | 85 | 0 / 0x00 |
+| [18:44:31](../logs/serial/20261206-184431-066-COM3-4a1eff84/wire.jsonl) | 2049129 | 56 | 0 / 0x00 |
+| [18:44:36](../logs/serial/20261206-184436-083-COM3-18f0abaf/wire.jsonl) | 2149431 | 72 | 0 / 0x00 |
+| [18:44:41](../logs/serial/20261206-184441-154-COM3-6c63a325/wire.jsonl) | 2250902 | 45 | 1 / 0x07 |
+
+**实测换算与判定。** PA3 的 ADC_POWER 读到 2507 码，按标称参考还原为 `2507 × 3.300 / 4095 ≈ 2.0203 V`，再乘分压倍率 11。固件按整数 mV 四舍五入得到 22223 mV，与六次回包逐笔相符。相对台源 22.00 V，偏差为 +223 mV（+1.014%）。停机读数及注入持续更新通过。此偏差大于两只电阻容差单项可解释的约 ±40 mV。本次缺少同期 VREF+ 实测值和台源读数精度依据，整链绝对精度待定；固件继续使用标称换算系数。
+
 ### VWTEST 双向判向 · 当前设计与共用验收
 
 **2026-12-03 烧录后实板停机查询**　用户已烧录本轮指定的 19:56 Release。J-Link 对七段共 39220 字节逐段报告 `Verified OK`，下载地址和长度覆盖该 HEX 的全部数据，随后记录 `Starting target CPU...`。本地 HEX 的 SHA-256 为 `7F3C43F33A06DBDB32CFA9C8099C080F61C6B0464FAFD0120FB2B042E881EC20`。下列 COM3 日志保留原始内容，日志头的 `local_sha256` 是采集工具记录的本地 Debug 文件哈希。本次板端关联依据为用户烧录回报、指定制品和下载校验记录。[Release HEX](../artifacts/PR60-vwtest-tim6-release-20261203-195651/Torsor_Board.hex) · [J-Link 原始下载日志](../logs/flash/PR60-vwtest-tim6-195651-20261203/jlink-download.log)
