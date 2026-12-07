@@ -1,0 +1,1 @@
+20 kHz default: MOE high on 320/320 beats (want 320/320), samples 4/4, enables 2, final MOE 0

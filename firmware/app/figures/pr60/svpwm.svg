@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="686" viewBox="0 0 820 686" role="img" aria-labelledby="title desc">
+<title id="title">ALIGN 末拍三相投影、比较值与脉宽</title><desc id="desc">U/V/W 投影为 0.25、负 0.125、负 0.125 V，各自占空比换算到 CCR3/2/1 为 2158、2092、2092。左侧完整周期 50 微秒，右侧展开 12 至 13 微秒，显示 U 比 V/W 提前约 0.388 微秒上升。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#667c89"/></marker></defs>
+<rect width="820" height="686" fill="#fafcfb"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="42" font-size="27" fill="#182d40" font-weight="700" text-anchor="start">ALIGN 末拍：从 0.25 V 到三个比较值</text>
+<text x="26" y="87" font-size="21" fill="#13736c" font-weight="700" text-anchor="start">A   αβ 矢量</text>
+<text x="260" y="87" font-size="21" fill="#182d40" font-weight="700" text-anchor="start">B   三相投影 (V)</text>
+<text x="493" y="87" font-size="21" fill="#245f9f" font-weight="700" text-anchor="start">C   duty → CCR</text>
+<path d="M245 101V243M477 101V243" fill="none" stroke="#c3cfd6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 196V116M50 181H223" fill="none" stroke="#667c89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="48" y="126" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">β</text>
+<text x="215" y="203" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">α</text>
+<path d="M67 181H194" fill="none" stroke="#13736c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 175L200 181L186 187Z" fill="#13736c"/>
+<text x="97" y="162" font-size="21" fill="#13736c" font-weight="650" text-anchor="start">0.25 V</text>
+<text x="65" y="228" font-size="21" fill="#182d40" font-weight="400" text-anchor="start">θ = 0 rad</text>
+<path d="M360 112V230" fill="none" stroke="#c3cfd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="139" font-size="21" fill="#13736c" font-weight="650" text-anchor="start">U</text>
+<rect x="360" y="124" width="58.75" height="13" rx="0" fill="#13736c" stroke="none"/>
+<text x="462" y="139" font-size="21" fill="#182d40" font-weight="500" text-anchor="end">0.25</text>
+<text x="493" y="139" font-size="21" fill="#13736c" font-weight="650" text-anchor="start">50.78125%</text>
+<text x="614" y="139" font-size="21" fill="#182d40" font-weight="650" text-anchor="start">→  CCR3 = 2158</text>
+<text x="260" y="183" font-size="21" fill="#245f9f" font-weight="650" text-anchor="start">V</text>
+<rect x="330.625" y="168" width="29.375" height="13" rx="0" fill="#245f9f" stroke="none"/>
+<text x="462" y="183" font-size="21" fill="#182d40" font-weight="500" text-anchor="end">−0.125</text>
+<text x="493" y="183" font-size="21" fill="#245f9f" font-weight="650" text-anchor="start">49.21875%</text>
+<text x="614" y="183" font-size="21" fill="#182d40" font-weight="650" text-anchor="start">→  CCR2 = 2092</text>
+<text x="260" y="227" font-size="21" fill="#994718" font-weight="650" text-anchor="start">W</text>
+<rect x="330.625" y="212" width="29.375" height="13" rx="0" fill="#994718" stroke="none"/>
+<text x="462" y="227" font-size="21" fill="#182d40" font-weight="500" text-anchor="end">−0.125</text>
+<text x="493" y="227" font-size="21" fill="#994718" font-weight="650" text-anchor="start">49.21875%</text>
+<text x="614" y="227" font-size="21" fill="#182d40" font-weight="650" text-anchor="start">→  CCR1 = 2092</text>
+<rect x="25" y="255" width="770" height="42" rx="6" fill="#ecf2f5" stroke="none"/>
+<text x="42" y="283" font-size="21" fill="#4b6171" font-weight="550" text-anchor="start">公共中点 m = 0.0625 V   ·   Vdc = 24 V   ·   ARR = 4250</text>
+<text x="26" y="345" font-size="21" fill="#182d40" font-weight="700" text-anchor="start">D   完整周期</text>
+<text x="467" y="345" font-size="21" fill="#182d40" font-weight="700" text-anchor="start">E   左侧上升沿放大</text>
+<rect x="159.64" y="363" width="6.720000000000027" height="174" rx="0" fill="#f0d7ac" stroke="none"/>
+<rect x="503" y="363" width="265" height="174" rx="0" fill="#fcf4e7" stroke="none"/>
+<path d="M247 363V537" fill="none" stroke="#c3cfd6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M584.0588235294119 362V540" fill="none" stroke="#13736c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M686.9411764705881 362V540" fill="none" stroke="#245f9f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="28" y="398" font-size="21" fill="#13736c" font-weight="700" text-anchor="start">U</text>
+<text x="469" y="398" font-size="21" fill="#13736c" font-weight="700" text-anchor="start">U</text>
+<path d="M79 402H161.6955294117647V378H332.3044705882353V402H415" fill="none" stroke="#13736c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M503 402H584.0588235294119V378H768" fill="none" stroke="#13736c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="460" font-size="21" fill="#245f9f" font-weight="700" text-anchor="start">V</text>
+<text x="469" y="460" font-size="21" fill="#245f9f" font-weight="700" text-anchor="start">V</text>
+<path d="M79 464H164.3044705882353V440H329.6955294117647V464H415" fill="none" stroke="#245f9f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M503 464H686.9411764705881V440H768" fill="none" stroke="#245f9f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="522" font-size="21" fill="#994718" font-weight="700" text-anchor="start">W</text>
+<text x="469" y="522" font-size="21" fill="#994718" font-weight="700" text-anchor="start">W</text>
+<path d="M79 526H164.3044705882353V502H329.6955294117647V526H415" fill="none" stroke="#994718" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M503 526H686.9411764705881V502H768" fill="none" stroke="#994718" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 546H415M503 546H768" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="79" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">0</text>
+<path d="M163 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="163" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">12.5</text>
+<path d="M247 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="247" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">25</text>
+<path d="M415 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">50 µs</text>
+<path d="M503 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">12</text>
+<path d="M635.5 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="635.5" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">12.5</text>
+<path d="M768 545v6" fill="none" stroke="#667c89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="768" y="574" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">13 µs</text>
+<text x="26" y="618" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">D 以 CNT = 0 为脉冲中心（25 µs）。</text>
+<text x="465" y="618" font-size="21" fill="#4b6171" font-weight="400" text-anchor="start">E 展开 D 中 12–13 µs 的色带。</text>
+<text x="26" y="659" font-size="21" fill="#182d40" font-weight="600" text-anchor="start">U 较 V/W 早升、晚降，各约 0.388 µs；整脉宽多约 0.776 µs。</text>
+</g></svg>

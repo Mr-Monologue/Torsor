@@ -1,0 +1,21 @@
+﻿主机回读示例（主机桩完整跑通 VWTEST 后发 ?；板端格式相同）
+
+触发字节（准确）：56 57 54 45 53 54 0D  →  ASCII "VWTEST\r"
+
+APP: STATUS stg=STOPPED moe=0 cal=READY stop=CMD ocSnap=0 fCmd=5.000Hz(elec) fNow=0.000Hz(elec) V=0.000V Iu=416mA Iv=1216mA Iw=-1184mA pkU=0mA pkV=0mA pkW=0mA raw=2100/2200/1900 id=44 upd=1
+APP: I_OBS id=44 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 scale_uA=8000 I_mA=416/1216/-1184 cal=1 upd=1 jeoc=0x07 sameTrig=0
+APP: VW_SEG trial=1 dir=+1 beats=1..9 onBeats=8 durMs=8 moeMs=1000..1008 maxBeats=400 maxMs=20 basis=20000Hz end=MAX n=4
+APP: VW_SAMP trial=1 dir=+1 beat=3 id=8 arr=1000 ccr=500/509/491 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SAMP trial=1 dir=+1 beat=4 id=10 arr=1000 ccr=500/509/491 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SAMP trial=1 dir=+1 beat=5 id=12 arr=1000 ccr=500/509/491 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SAMP trial=1 dir=+1 beat=6 id=14 arr=1000 ccr=500/509/491 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SEG trial=1 dir=-1 beats=13..21 onBeats=8 durMs=8 moeMs=1012..1020 maxBeats=400 maxMs=20 basis=20000Hz end=MAX n=4
+APP: VW_SAMP trial=1 dir=-1 beat=15 id=32 arr=1000 ccr=500/491/509 raw=2048/2048/2048 off_mCnt=2048000/2048000/2048000 I_mA=0/0/0 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SAMP trial=1 dir=-1 beat=16 id=34 arr=1000 ccr=500/491/509 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SAMP trial=1 dir=-1 beat=17 id=36 arr=1000 ccr=500/491/509 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+APP: VW_SAMP trial=1 dir=-1 beat=18 id=38 arr=1000 ccr=500/491/509 raw=2100/2200/1900 off_mCnt=2048000/2048000/2048000 I_mA=416/1216/-1184 scale_uA=8000 cal=1 upd=1 jeoc=0x07
+
+说明：
+- 两段 CCR V/W 相反：+π/2 → 500/509/491；−π/2 → 500/491/509
+- maxBeats=400 / maxMs=20 / basis=20000Hz 为配置最坏截止（主机用例边界）；本例主机用 8 拍加速
+- 板测通电时长须按相线限流与允许工况另定，不得直接套用 20 ms

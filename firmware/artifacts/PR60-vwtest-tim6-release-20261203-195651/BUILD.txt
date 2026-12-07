@@ -1,0 +1,50 @@
+PR60 VWTEST — CubeMX htim6 接入 · CubeIDE Release
+
+Built: 2026-12-03 19:56:57
+Branch: feature/pr60-openloop-drag
+HEAD: 33317df8c572142d6a13229877450073309612b3 (+ worktree)
+Config: firmware/cubemx/Torsor_Board/Release (-Os)
+
+SHA-256 HEX: 7F3C43F33A06DBDB32CFA9C8099C080F61C6B0464FAFD0120FB2B042E881EC20
+SHA-256 ELF: AEA730F757629FF9ADE375493D8B67DBB8D6B31F06CA059F21187C02F98A8EBC
+size: text=39116 data=104 bss=5712
+build: make clean && make all；46 条 -c 编译覆盖 objects.list 全部 46 个对象 + 链接；HEX/BIN 由 objcopy 从本 ELF 生成
+
+Acceptance: python firmware/tools/vwtest_acceptance.py <this dir>
+Evidence: firmware/logs/host/PR60-vwtest-acceptance/20261203-195707-80f5_z_0
+Result: HOST PASS（8/8：原 7 组 + no-deadline + serial-readout）
+
+板级接入
+- 复用 CubeMX htim6：PSC=16999、ARR=189、OPM、TIM6_DAC NVIC (0,0)
+- 入口：TIM6_DAC_IRQHandler → HAL_TIM_IRQHandler → HAL_TIM_PeriodElapsedCallback(TIM6)
+- 每段置 MOE 前：Cancel → 清 UIF → CNT=0 → Start_IT；失败则 IsArmed=0 → 拒启
+- 正常满 320 拍：ClearMoe 后 Cancel；TIM6 先到：RevokePermitAndClearMoe(STALL_TO)，恢复不反向/不再使能
+- 运行时不改写 ARR；APP_CFG_VW_HARD_CUTOFF_MS=20 仍为实际通电上限
+
+主机覆盖（共用入口）
+- production-default：正反各 320 拍、各 4 组新样本、en=2、最终 MOE=0（含第二段重新装载）
+- hard-cutoff：无 TIM1/Poll 截止、400 拍边界、末拍矢量写/清 MOE 前交错 → STALL_TO，恢复 en=1
+- no-deadline：BOARD_DEADLINE_UNCONFIGURED 拒启；OC_V 后 STATUS 仍 stop=OC_V
+
+Worst-case MOE-on → MOE-off 预算（条件预算，实板未测）
+Clock: TIM6 on APB1 timer clk. SYSCLK=170 MHz，APB1=DIV1 → timer=170 MHz。
+PSC=16999 → 10 kHz（0.1 ms/tick）；CubeMX ARR=189 → (189+1)/10 kHz = 19.000 ms 标称。
+Arm：Vw_TimedEnergize 临界区内、EnableOutput 之前。
+Executor：TIM6_DAC (prio 0) → HAL PeriodElapsed → Vw_OnHardCutoff → ClearMoe（BDTR）。
+TIM1_UP 手写优先级 1，可被抢占。
+
+Budget terms:
+1) 编程间隔（CubeMX ARR）：19.000 ms
+2) 最慢时钟（假设计时频率 −1%）：19.000 / 0.99 ≈ 19.192 ms
+3) 最长中断延迟（临界区屏蔽 + 抢占/尾链到写 BDTR）：≤ 0.010 ms
+合计最坏 MOE 高电平：≤ 19.202 ms ≤ APP_CFG_VW_HARD_CUTOFF_MS(20.000 ms)
+（Arm 略早于 Enable 的余量未抵扣。）
+
+CubeMX 字段（用户生成，固件只接入）
+| Field | Value |
+|---|---|
+| Prescaler | 16999 |
+| Period (ARR) | 189 |
+| One Pulse Mode | Enable |
+| NVIC TIM6_DAC | Enable, Preempt 0 |
+| TRGO | Reset（不接 ADC） |

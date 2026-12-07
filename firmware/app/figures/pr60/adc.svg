@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="728" viewBox="0 0 820 728" role="img" aria-labelledby="title desc">
+<title id="title">注入组、规则组与 SVPWM 配置常量</title><desc id="desc">A 组读三相注入结果，计算零偏、电流、观测及过流。V 相 AMP_IV 接 PA5，与固件 ADC2_IN13 一致。B 组 PA3 规则输入配置后没有强拖读者。C 的 SVPWM 直接使用配置 24 V 和给定矢量。</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#667c89"/></marker></defs>
+<rect width="820" height="728" fill="#fafcfb"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="42" font-size="27" fill="#182d40" font-weight="700" text-anchor="start">ADC 的读数去了哪里</text>
+<text x="26" y="85" font-size="21" fill="#13736c" font-weight="700" text-anchor="start">A   三相电流 · TIM1 TRGO2 触发注入组</text>
+<rect x="25" y="102" width="390" height="151" rx="8" fill="#e5f3ee" stroke="none"/>
+<text x="42" y="131" font-size="21" fill="#182d40" font-weight="600" text-anchor="start">U    PB0  /  ADC3_IN12</text>
+<text x="42" y="164" font-size="21" fill="#182d40" font-weight="600" text-anchor="start">V    PA5  /  ADC2_IN13   固件</text>
+<text x="42" y="191" font-size="21" fill="#13736c" font-weight="600" text-anchor="start">P1.1 · AMP_IV → U1 第 13 脚</text>
+<text x="42" y="228" font-size="21" fill="#182d40" font-weight="600" text-anchor="start">W   PB12  /  ADC1_IN11</text>
+<path d="M417 174H463" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="470" y="123" width="323" height="102" rx="8" fill="#e8f0f4" stroke="none"/>
+<text x="487" y="155" font-size="21" fill="#182d40" font-weight="650" text-anchor="start">三路 JEOC 齐备</text>
+<text x="487" y="190" font-size="21" fill="#182d40" font-weight="400" text-anchor="start">读 JDR1 → raw U/V/W</text>
+<path d="M629 226V255H180V273" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M629 255V273" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="25" y="280" width="315" height="80" rx="7" fill="#eef5f2" stroke="none"/>
+<text x="42" y="309" font-size="21" fill="#13736c" font-weight="650" text-anchor="start">输出关 · 2000 组合格样本</text>
+<text x="42" y="339" font-size="21" fill="#182d40" font-weight="400" text-anchor="start">分相取均值 → offset</text>
+<path d="M343 319H454" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="399" y="308" font-size="21" fill="#4b6171" font-weight="500" text-anchor="middle">零偏</text>
+<rect x="463" y="280" width="330" height="80" rx="7" fill="#e5f3ee" stroke="none"/>
+<text x="479" y="309" font-size="21" fill="#13736c" font-weight="650" text-anchor="start">零偏有效 · 换算相电流 I</text>
+<text x="479" y="339" font-size="21" fill="#182d40" font-weight="400" text-anchor="start">(raw − offset) × 斜率</text>
+<path d="M629 361V376H179V390" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M629 376V390" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="25" y="395" width="315" height="57" rx="7" fill="#eef3f6" stroke="none"/>
+<text x="42" y="430" font-size="21" fill="#182d40" font-weight="600" text-anchor="start">观测   快照 / 峰值 / 串口 ?</text>
+<rect x="463" y="395" width="330" height="57" rx="7" fill="#f9ead6" stroke="none"/>
+<text x="479" y="430" font-size="21" fill="#994718" font-weight="650" text-anchor="start">输出开   |I| > 3.0 A → 清 MOE</text>
+<path d="M25 475H794" fill="none" stroke="#c3cfd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="510" font-size="21" fill="#182d40" font-weight="700" text-anchor="start">B   母线分压 · PA3 规则组</text>
+<text x="42" y="546" font-size="21" fill="#182d40" font-weight="400" text-anchor="start">ADC_POWER → ADC1_IN4</text>
+<path d="M292 541H342" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="356" y="547" font-size="21" fill="#4b6171" font-weight="600" text-anchor="start">止于通道配置；强拖未启动或读取 DR</text>
+<path d="M25 575H794" fill="none" stroke="#c3cfd6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="610" font-size="21" fill="#245f9f" font-weight="700" text-anchor="start">C   开环调制 · 独立的输入</text>
+<rect x="25" y="627" width="489" height="75" rx="7" fill="#e8f1fb" stroke="none"/>
+<text x="42" y="655" font-size="21" fill="#182d40" font-weight="400" text-anchor="start">角度、幅值 → Vα、Vβ</text>
+<text x="42" y="686" font-size="21" fill="#245f9f" font-weight="650" text-anchor="start">app_config.h → APP_CFG_VDC_V = 24 V</text>
+<path d="M517 665H567" fill="none" stroke="#667c89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="580" y="671" font-size="21" fill="#245f9f" font-weight="650" text-anchor="start">SVPWM → duty</text>
+</g></svg>
