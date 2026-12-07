@@ -48,13 +48,14 @@ SOURCES = (
     "firmware/app/app_openloop_drag.c", "firmware/app/app_oc_snapshot.c",
     "firmware/app/app_vw_probe.c", "firmware/board/board_current.c",
     "firmware/board/board_console.c", "firmware/board/board_uart_rx.c",
-    "firmware/board/board_deadline.c",
+    "firmware/board/board_deadline.c", "firmware/board/board_vbus.c",
     "firmware/foc/foc_openloop.c", "firmware/foc/foc_svpwm.c",
 )
 FLAGS = (
     "-std=c11", "-Wall", "-Wextra", "-O0", "-DAPP_OPENLOOP_TEST",
     "-DAPP_OC_SNAP_TEST", "-DBOARD_CONSOLE_TEST", "-DBOARD_UART_RX_HOST_TEST",
-    "-DBOARD_CURRENT_HOST_TEST", "-Ifirmware/tools", "-Ifirmware/app",
+    "-DBOARD_CURRENT_HOST_TEST", "-DBOARD_VBUS_HOST_TEST",
+    "-Ifirmware/tools", "-Ifirmware/app",
     "-Ifirmware/board", "-Ifirmware/foc",
 )
 
