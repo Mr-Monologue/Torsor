@@ -61,6 +61,13 @@ extern "C" {
 #define APP_CFG_VBUS_CONV_TIMEOUT_MS      5U
 
 /*
+ * MT6835 A/B（TIM3 TI12 x4，PB4/PB5）：
+ * - 应用 Init 后启动编码器通道；后台 Poll 扩展 16 位 CNT 为有符号累计
+ * - 相邻 Poll 位移须 < 32768 counts；主循环轮询适合手转，半量程方向歧义
+ * - `?` 追加 ENC 行；查询不清零 total；首次有效读数为零点
+ */
+
+/*
  * VWTEST：一次触发的 ±π/2 固定矢量双向探流。
  * - 正常采样/激励目标：320 拍 @20 kHz = 16 ms（生产默认）
  * - 硬截止：CubeMX TIM6 OPM（PSC=16999, ARR=189 → 标称 19.0 ms）；未配置时 Request 拒启

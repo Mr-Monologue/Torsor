@@ -17,6 +17,7 @@
 #include "board_pwm.h"
 #include "board_uart_rx.h"
 #include "board_vbus.h"
+#include "board_encoder.h"
 #include "foc_openloop.h"
 #include "foc_svpwm.h"
 
@@ -68,6 +69,7 @@ typedef struct
 {
   Board_CurrentObs_t obs;
   Board_VbusSample_t vbus;
+  Board_EncoderSample_t enc;
   uint8_t stage;
   uint8_t moe;
   uint8_t stop_reason;
@@ -82,7 +84,7 @@ typedef struct
 
 static uint8_t s_query_want;     /* 1=等待抓取/打印 */
 static uint8_t s_query_have;     /* 1=已抓住同份快照 */
-static uint8_t s_query_line;     /* 0=STATUS 1=I_OBS 2=VBUS */
+static uint8_t s_query_line;     /* 0=STATUS 1=I_OBS 2=VBUS 3=ENC */
 static App_QuerySnap_t s_query;
 
 #if defined(APP_OPENLOOP_TEST)
@@ -495,6 +497,7 @@ static uint8_t App_CaptureQuerySnap(void)
   pk = Board_Current_GetPeaks();
   s_query.obs = obs;
   Board_Vbus_Copy(&s_query.vbus, HAL_GetTick());
+  Board_Encoder_Copy(&s_query.enc);
   s_query.stage = g_app_stage;
   s_query.moe = Board_Pwm_IsOutputEnabled();
   s_query.stop_reason = g_app_stop_reason;
@@ -640,10 +643,32 @@ static void App_PollQueryPrint(void)
     {
       return;
     }
+    s_query_line = 3U;
+  }
+
+  if (s_query_line == 3U)
+  {
+    const Board_EncoderSample_t *enc = &s_query.enc;
+    n = snprintf(line, sizeof(line),
+                 "APP: ENC id=%lu cnt=%u total=%lld valid=%u\r\n",
+                 (unsigned long)o->record_id,
+                 (unsigned)enc->cnt,
+                 (long long)enc->total,
+                 (unsigned)enc->valid);
+    if ((n <= 0) || (n >= (int)sizeof(line)))
+    {
+      s_query_want = 0U;
+      s_query_have = 0U;
+      return;
+    }
+    if (Board_Console_TryPrint(line) == 0U)
+    {
+      return;
+    }
     s_query_want = 0U;
     s_query_have = 0U;
     s_query_line = 0U;
-    /* STATUS/I_OBS/VBUS 之后续打 VW 两段（同一试次可重复 ?） */
+    /* STATUS/I_OBS/VBUS/ENC 之后续打 VW 两段（同一试次可重复 ?） */
     App_VwProbe_BeginQueryPrint();
   }
 }
@@ -1156,6 +1181,7 @@ void App_OpenloopDrag_Init(void)
   Board_Vbus_SetTiming(APP_CFG_VBUS_PERIOD_MS,
                        APP_CFG_VBUS_MAX_AGE_MS,
                        APP_CFG_VBUS_CONV_TIMEOUT_MS);
+  Board_Encoder_Init();
   Board_Pwm_Init(App_OnPwmIsr);
 
   Board_Current_OffsetCal_Start(APP_CFG_OFFSET_SAMPLES,
@@ -1204,6 +1230,7 @@ void App_OpenloopDrag_Poll(void)
     }
     Board_Vbus_Poll(HAL_GetTick(), vbus_allow);
   }
+  Board_Encoder_Poll();
 #if defined(APP_OPENLOOP_TEST) && !defined(BOARD_DEADLINE_UNCONFIGURED)
   Board_Deadline_HostOnTick(HAL_GetTick());
 #endif
