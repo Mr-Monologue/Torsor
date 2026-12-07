@@ -1,6 +1,37 @@
 # Torsor 工程入口
 
+## Engineering System
+
+- 项目根同时供 Codex 与 Cursor 使用；Skill 安装于 `.agents/skills/`，版本锁为 `.agents/skills.lock.json`。
+- 本仓库已纳管 **Engineering System v3.1.0-rc.4**（源提交 `98cccf0aa99f6a0aae1a1f76de595560244f4863`）。更新策略为 **notify**。
+- 可信 Bootstrap / Catalog 位于 `.agents/bootstrap/cloud-bootstrap.pyz` 与 `.agents/bootstrap/bootstrap-v1.json`。Owner 独立批准摘要：
+  - runner SHA-256：`fbaa15de3434036965e31be3cae78dc67fdf79284d72cfa71eefbad04a9635e5`
+  - catalog SHA-256：`6901794375ad26d8538ffd2bc019a70e1508a36193ee87169173272e0131e8d4`
+- 工程打开、START、RESUME、交接、COMPLETE 或任务切换时，先从项目根运行 Workflow 事件 Preflight（见下）。缺省就绪记录：`.agents/readiness.json`。
+- Preflight 调用须成对传入上述 `--runner-sha256` 与 `--catalog-sha256`；不得用项目内自举输出替换这两项外部批准摘要。
+
+```text
+python -I -B .agents/skills/engineering-workflow/scripts/preflight.py .agents/readiness.json --project . --event project --json --runner-sha256 fbaa15de3434036965e31be3cae78dc67fdf79284d72cfa71eefbad04a9635e5 --catalog-sha256 6901794375ad26d8538ffd2bc019a70e1508a36193ee87169173272e0131e8d4
+```
+
+### 工程任务协作
+
+第一次打开工程或收到普通工程任务时，先按本工作树已安装的 engineering-workflow 运行只读角色与版本 Preflight，再处理功能。开始、恢复、角色交接、完成和任务切换分别使用对应事件及当前任务的就绪记录。记录必需能力是否可用及下一步；若需执行版本操作，由统筹者核对授权并派给 Implementer。
+
+从项目根的 `.agents/skills/engineering-workflow/SKILL.md` 进入工作流。首次开工、恢复及任务切换时，先执行包内 `references/TASK_CONTRACT.md` 的任务分支准入。里程碑按契约的实际集成目标核查提交。Git 操作读取 `.agents/skills/git-governance/SKILL.md` 和其中引用的完整规范，独立审查或解释变更时读取 `.agents/skills/agent-code-review/SKILL.md`。
+
+接手任务先确认模块、工程阶段、当前角色及授权，调用 engineering-workflow，读取当前任务契约和检查点。以实际功能和强制约束为验收依据。首次完整审查后仅定向修复与增量复审；默认同根因两轮不收敛或任务额度耗尽仍有阻断时，停止局部修补并进入架构复审。达到当前验收条件后停止。Git 操作服从 Git Governance、项目正式规则及用户当次授权。
+
+任务启动、实现者交回功能、里程碑、结束或切换、会话恢复时，主动调用 engineering-workflow 的版本交付检查点。统筹者核对契约范围、工作树与索引、交付版本和指定远端，安排实现者完成已授权的交付；验证角色核对候选和实测证据。必需交付待办时保留功能结果，暂缓整体验收。
+
+### C/H 开发
+
+创建或维护项目手写 C/H 时，先读取项目正式规范及项目内 `.agents/skills/embedded-c-module/SKILL.md`，由该入口定位规范副本和工具。记录项目采用的 C 版本、手写源码目录、生成区和项目覆盖项。随实现维护接口契约，交付时报告格式、文档、编译和测试的实际结果。
+
+## Torsor 项目约定
+
 - 开始工作前检查仓库现状、已有规范和本次任务范围，保留已有改动。
+- 开工、恢复和切换任务时按 [Engineering Workflow](.agents/skills/engineering-workflow/SKILL.md) 核对唯一任务分支、基线 SHA 和约定集成目标。Cursor 执行本任务已授权的 Git 写操作，Codex 用 [Agent Code Review](.agents/skills/agent-code-review/SKILL.md) 定向核实候选与目标远端的交付证据。功能通过但约定 Git 交付未齐时，保留待办状态。
 - 涉及 Git 分支、暂存、提交、推送、PR、合并、Tag 或发布时，先阅读 [Git Governance Skill](.agents/skills/git-governance/SKILL.md) 和其[完整规范](.agents/skills/git-governance/references/GIT_GOVERNANCE.md)。该规范是 Git 治理规则源；各操作按实际授权执行。
 - Codex 对整个功能交付负责，包括工程规划、设计取舍、工程文件、集成、版本依据和独立验收。Cursor 实现手写固件、运行共用验收并构建候选制品。用户负责 CubeMX 的 MCU 选择、外设配置和代码生成。
 - 用户负责实板接线、烧录、调试器、复位和功率试验触发。Codex 通过 COM3 完成已授权的查询、采集、保存和分析，并用本地制品、实际下载文件及 Verify 记录关联板上版本。

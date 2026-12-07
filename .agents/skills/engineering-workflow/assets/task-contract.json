@@ -1,0 +1,47 @@
+{
+  "task_id": "EXAMPLE-COUNT",
+  "contract_version": 1,
+  "stage": "S2",
+  "module": "计数器",
+  "goal": "按输入记录数返回总数",
+  "in_scope": [
+    "计数与空输入"
+  ],
+  "out_of_scope": [
+    "并行处理"
+  ],
+  "constraints": [
+    "空输入返回 0",
+    "遵循项目接口规范"
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "condition": "三条记录返回 3，空输入返回 0",
+      "verification": "在宿主机执行两个输入样例并比较实际输出",
+      "evidence_location": "任务记录中附命令、候选标识、退出码和实际输出"
+    }
+  ],
+  "roles": {
+    "orchestrator": "填写统筹者",
+    "implementer": "填写实现者",
+    "reviewer": "填写独立审查者",
+    "owner": "填写决策者"
+  },
+  "budget": {
+    "full_reviews": 1,
+    "task_repair_rounds": 2,
+    "per_cluster_rounds": 2
+  },
+  "completion": "A1、强制约束和独立复核通过，当前阻断清零",
+  "stop": "缺必要证据则阻断，修复不收敛则进入复审",
+  "authorization": {
+    "reference": null,
+    "allowed": [],
+    "prohibited": [
+      "未授权的 Git 写操作"
+    ]
+  },
+  "git_delivery": null,
+  "amendments": []
+}

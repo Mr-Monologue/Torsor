@@ -1,0 +1,33 @@
+{
+  "channel": "preview",
+  "dirs": [
+    "assets",
+    "references",
+    "references/config",
+    "references/examples",
+    "references/examples/style-review",
+    "scripts"
+  ],
+  "files": {
+    "LICENSE": "77f67a8949a9e65fc4fab5159de665054d91a17f49cf03241d4d19b953bb0a15",
+    "README.md": "435d4771efcb7b21ead46ee24b2f8fb586750e98aeb91202b4dfabca6565aa04",
+    "SKILL.md": "dbaf1d4d11bab4e5a18f686908c303631aaca5be058ffbb34a065799b194d110",
+    "assets/agents-c.md": "287862f2a502a72a3e437d93816898eb9d747462515ff3d047cea24d111e7242",
+    "assets/c-project.mdc": "c340558d742292741e796df6a0dd58c0a7226d86c96cc05d643556015a052dc6",
+    "assets/comments.settings.json": "fb91853f03b862801bb5716d3178aa0672ca1001e91388bc432541b245d97c11",
+    "assets/module.c.tpl": "cfb192adf9d1150e16d1116ea8b04f3d29ebe12748ffbb0b1ea08243338939b6",
+    "assets/module.h.tpl": "eb37d87bbb14b796f22fbf6f84b4fdf3ea48b8dbdf7e5e57cb2384d14e15b936",
+    "references/CHANGE_REVIEW.md": "9418e34a49321bf6727c9a8ab429ffd5d530d9c7849ba2cc379df0f8326e8a70",
+    "references/C_CODING_STANDARD.md": "afd1b155313ea6617d038d33fccccb4c32bd97b0fcb5bee60f159ea7551ffd8f",
+    "references/OPEN_DECISIONS.md": "0971ead4748625f981649d9ea6d0987fc7b7325d7df0df5511b8391263104e3b",
+    "references/REVIEW_CHECKLIST.md": "218b1a98d3b3d5ef11b7e345b32ccb81bc731cde6290fd1719bd192ca22209a1",
+    "references/STYLE_DECISION_REVIEW.md": "4ad28767bb3677cfc22b7bc3ebb63c24988a144058fa95bcba2a2dca5a490354",
+    "references/config/.clang-format": "1d2cc367b16f7c5b2f27fc4b38010f36654bdc5e9a47a6d39be1cc6a7708a1c9",
+    "references/examples/style-review/README.md": "70b55e16b78dcc204bfc471b6dc666d17e8be9bee2a9666efa6ffaa48cbd0d8b",
+    "scripts/check_quality.py": "611c8e1a1cf60c2f8ba2fc48847cee1c8818ca2692386756804d0c826e98aa5a",
+    "scripts/new_c_module.py": "23b3609eb6999d20a9b206672bd0df0620b3b254487f2e9684d9e5b1b970f236"
+  },
+  "name": "embedded-c-module",
+  "schema_version": 1,
+  "version": "0.1.1"
+}

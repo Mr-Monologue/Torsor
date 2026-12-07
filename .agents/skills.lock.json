@@ -1,0 +1,56 @@
+{
+  "repository": "Mr-Monologue/universal-git-governance",
+  "rules": [
+    ".cursor/rules/c-project.mdc",
+    ".cursor/rules/git-branch-policy.mdc",
+    ".cursor/rules/workflow.mdc",
+    "AGENTS.md"
+  ],
+  "schema_version": 1,
+  "skills": {
+    "agent-code-review": {
+      "channel": "preview",
+      "release_commit": "98cccf0aa99f6a0aae1a1f76de595560244f4863",
+      "release_tag": "v3.1.0-rc.4",
+      "sha256": "1042aac94d540b03b2081549c598258e6238097805951689cdcaa24d62a0f99b",
+      "version": "0.1.0"
+    },
+    "embedded-c-module": {
+      "channel": "preview",
+      "release_commit": "98cccf0aa99f6a0aae1a1f76de595560244f4863",
+      "release_tag": "v3.1.0-rc.4",
+      "sha256": "db9b030a57dc755dc7e34b07e2f1d73f00aeb2586e1a11002203844f669026ad",
+      "version": "0.1.1"
+    },
+    "embedded-project-init": {
+      "channel": "preview",
+      "release_commit": "98cccf0aa99f6a0aae1a1f76de595560244f4863",
+      "release_tag": "v3.1.0-rc.4",
+      "sha256": "642d598c8302e4790560f53029d0d5a91b16c383882a5cd201b0a224d2ee37b0",
+      "version": "0.1.0"
+    },
+    "engineering-workflow": {
+      "channel": "preview",
+      "release_commit": "98cccf0aa99f6a0aae1a1f76de595560244f4863",
+      "release_tag": "v3.1.0-rc.4",
+      "sha256": "ea59be2ccaf0e79fdf0f42d40589590c4ea6027c313c3a153907b622ea5283f6",
+      "version": "0.1.1"
+    },
+    "git-governance": {
+      "channel": "stable",
+      "release_commit": "98cccf0aa99f6a0aae1a1f76de595560244f4863",
+      "release_tag": "v3.1.0-rc.4",
+      "sha256": "022d6012cd8ad4a7077d4d4f6b4ced46c1055f8359c2a6d5fba624fd49ad53ca",
+      "version": "3.0.0"
+    }
+  },
+  "update_policy": {
+    "mode": "notify",
+    "release_channels": [
+      "preview"
+    ],
+    "skill_channels": [
+      "preview"
+    ]
+  }
+}

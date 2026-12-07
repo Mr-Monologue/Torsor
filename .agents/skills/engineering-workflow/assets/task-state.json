@@ -1,0 +1,34 @@
+{
+  "task_id": "EXAMPLE-COUNT",
+  "contract_version": 1,
+  "stage": "S2",
+  "state": "PLANNED",
+  "git_baseline": null,
+  "candidate": null,
+  "review_scope": [
+    "计数接口、变更 Diff 和 A1 证据"
+  ],
+  "issues": [],
+  "rounds": [],
+  "full_reviews_used": 0,
+  "remaining": {
+    "full_reviews": 1,
+    "task_repair_rounds": 2
+  },
+  "cluster_rounds_used": {},
+  "verification": [
+    {
+      "acceptance_id": "A1",
+      "result": "NOT RUN",
+      "evidence": null
+    }
+  ],
+  "checkpoint": {
+    "sequence": 0,
+    "last_action": "拟订契约",
+    "next_action": "填写实际基线、角色与授权依据后开工",
+    "resume_state": null
+  },
+  "git_delivery": null,
+  "events": []
+}
